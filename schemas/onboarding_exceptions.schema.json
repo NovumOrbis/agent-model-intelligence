@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "onboarding_exceptions.schema.json",
+  "title": "AUTO-ONBOARD-1 per-run exceptions (rights-safe; deduplicable by fingerprint)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "exceptions_kind", "run", "continuity", "continuity_reason", "items", "digest"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "exceptions_kind": {"type": "string", "const": "ami-onboarding-exceptions"},
+    "run": {
+      "type": "object", "additionalProperties": false, "required": ["run_id", "head_sha", "event"],
+      "properties": {
+        "run_id": {"type": "integer", "minimum": 0},
+        "head_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|local)$"},
+        "event": {"type": "string", "pattern": "^[a-z_]+$"}
+      }
+    },
+    "continuity": {"type": "string", "enum": ["STATE_OK", "STATE_BOOTSTRAP", "STATE_RECOVERED", "STATE_RECOVERY_BLOCKED",
+                                              "STATE_CONFLICT", "PRODUCER_FAILED"]},
+    "continuity_reason": {"type": "string", "pattern": "^[A-Za-z0-9_:=,.-]*$", "maxLength": 300},
+    "items": {
+      "type": "array", "maxItems": 500,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["fingerprint", "code", "severity", "source_id", "subject_kind", "subject"],
+        "properties": {
+          "fingerprint": {"$ref": "common.schema.json#/$defs/contentDigest"},
+          "code": {"type": "string", "enum": [
+            "KEY_COLLISION", "AMBIGUOUS_IDENTITY", "ALIAS_DISAGREEMENT", "BURST_LIMIT", "IDENTITY_EXCEPTION",
+            "PENDING_RIGHTS", "INVALID_IDENTIFIER", "HUMAN_RECOVERY_REQUIRED", "SOURCE_SCHEMA_DRIFT",
+            "RIGHTS_POLICY_INVALIDATED", "SOURCE_SUSPENDED", "AUTHORITATIVE_SOURCE_FAILURE",
+            "STATE_RECOVERY_BLOCKED", "STATE_CONFLICT", "STATE_RECOVERED", "PRODUCER_FAILED"]},
+          "severity": {"type": "string", "enum": ["ALERT", "DIGEST"]},
+          "source_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}]},
+          "subject_kind": {"type": "string", "enum": ["RAW_CLEARED", "OPAQUE", "CODE", "NONE"]},
+          "subject": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Za-z0-9 ._:=,()/-]{1,200}$"}]}
+        }
+      }
+    },
+    "digest": {
+      "type": "object", "additionalProperties": false,
+      "required": ["unresolved_aider_label_count", "pending_discovery_count", "withheld_dynamic_identity_count",
+                   "deferred_historical_count"],
+      "properties": {
+        "unresolved_aider_label_count": {"type": "integer", "minimum": 0},
+        "pending_discovery_count": {"type": "integer", "minimum": 0},
+        "withheld_dynamic_identity_count": {"type": "integer", "minimum": 0},
+        "deferred_historical_count": {"type": "integer", "minimum": 0}
+      }
+    }
+  }
+}

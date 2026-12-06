@@ -1,0 +1,45 @@
+name: Bug report
+description: Report a reproducible problem in an AMI product surface
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please do not include credentials, personal contact details, private evidence, or copied third-party source data.
+  - type: textarea
+    id: summary
+    attributes:
+      label: Summary
+      description: Describe the observed problem in a few sentences.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: List the minimal steps and synthetic inputs needed to reproduce the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What should the product surface do?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+      description: What happened instead? Include error text only when it contains no sensitive information.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or exact SHA
+      description: Provide the action version, package version, or full commit SHA.
+    validations:
+      required: true

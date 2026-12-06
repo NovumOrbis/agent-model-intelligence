@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "agent_stack.schema.json",
+  "title": "Agent Stack V0 configuration artifact",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "stack_id",
+    "stack_version",
+    "name",
+    "use_case",
+    "tags",
+    "snapshot_ref",
+    "harness",
+    "roles",
+    "tested",
+    "provenance"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "stack_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "stack_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "use_case": {"type": "string", "minLength": 1},
+    "tags": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"}
+    },
+    "snapshot_ref": {"$ref": "common.schema.json#/$defs/snapshotRef"},
+    "harness": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["name", "version"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1}
+      }
+    },
+    "roles": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["role", "workload", "model_key", "assignment_basis", "evidence_refs", "note"],
+        "properties": {
+          "role": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*$"},
+          "workload": {
+            "type": "string",
+            "enum": ["SWE", "EXEC", "MECH", "FE_DESIGN", "ARCH", "FE_IMPL", "REVIEW", "RSRCH"]
+          },
+          "model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+          "release": {"type": ["string", "null"], "minLength": 1},
+          "surface_ref": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["surface_kind", "surface"],
+            "properties": {
+              "surface_kind": {"$ref": "common.schema.json#/$defs/surfaceKind"},
+              "surface": {"type": "string", "minLength": 1}
+            }
+          },
+          "serving_route": {
+            "type": ["object", "null"],
+            "additionalProperties": false,
+            "required": ["provider", "route_id"],
+            "properties": {
+              "provider": {"type": "string", "minLength": 1},
+              "route_id": {"type": "string", "minLength": 1}
+            }
+          },
+          "invocation_profile": {"$ref": "common.schema.json#/$defs/invocationProfile"},
+          "assignment_basis": {
+            "type": "string",
+            "enum": [
+              "EVIDENCE_SUPPORTED",
+              "PROXY_EVIDENCE",
+              "AUTHOR_JUDGEMENT",
+              "CONSTRAINT_DRIVEN",
+              "HARNESS_CONSTRAINT"
+            ]
+          },
+          "evidence_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {"type": "string", "minLength": 1}
+          },
+          "note": {"type": "string", "minLength": 1, "maxLength": 4000}
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {"assignment_basis": {"const": "EVIDENCE_SUPPORTED"}},
+              "required": ["assignment_basis"]
+            },
+            "then": {"properties": {"evidence_refs": {"minItems": 1}}}
+          },
+          {
+            "if": {
+              "properties": {"assignment_basis": {"const": "AUTHOR_JUDGEMENT"}},
+              "required": ["assignment_basis"]
+            },
+            "then": {"properties": {"evidence_refs": {"maxItems": 0}}}
+          }
+        ]
+      }
+    },
+    "tested": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["date", "scale", "by"],
+      "properties": {
+        "date": {"$ref": "common.schema.json#/$defs/date"},
+        "scale": {"type": "string", "minLength": 1},
+        "by": {"type": "string", "minLength": 1}
+      }
+    },
+    "cost_tier": {"type": "string", "minLength": 1},
+    "quality_tier": {"type": ["string", "null"], "minLength": 1},
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["author", "license", "created"],
+      "properties": {
+        "author": {"type": "string", "minLength": 1},
+        "license": {"type": "string", "minLength": 1},
+        "created": {"$ref": "common.schema.json#/$defs/date"}
+      }
+    },
+    "notes": {"type": "string", "maxLength": 1000}
+  }
+}

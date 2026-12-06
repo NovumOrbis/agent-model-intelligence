@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.1.0",
+  "model_key": "synthetic-labs/reasoner-1",
+  "license": "Synthetic-Placeholder",
+  "weights_available": true,
+  "repo": "synthetic-labs/reasoner-1",
+  "params": "synthetic parameter description",
+  "provenance_ref": "prov-weight-synthetic"
+}

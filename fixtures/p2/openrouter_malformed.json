@@ -1,0 +1,9 @@
+{
+  "data": [
+    {
+      "id": "synthetic-labs/reasoner-1",
+      "name": "Synthetic Reasoner One",
+      "unexpected_future_field": true
+    }
+  ]
+}

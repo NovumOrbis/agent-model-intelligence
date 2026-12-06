@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "ACTIVATION",
+  "policy_id": "ami-auto-onboard-activation-v1",
+  "bootstrap_generation": "ao1-gen-1",
+  "genesis_authorized": true,
+  "initial_trust_id": "ami-public-reference-v3-producer-trust-2026-09-27",
+  "genesis_window_not_before": "2026-09-27T00:00:00Z",
+  "genesis_window_not_after": "2026-12-31T23:59:59Z",
+  "state_artifact_retention_days": 90,
+  "state_search_window_days": 91,
+  "state_run_scan_hard_cap": 400
+}

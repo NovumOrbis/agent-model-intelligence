@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "capability_evidence.schema.json",
+  "title": "CapabilityEvidence",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_key",
+    "capability",
+    "tier",
+    "basis",
+    "confidence",
+    "freshness",
+    "activation",
+    "evidence_refs",
+    "conflict_refs"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+    "capability": {"$ref": "common.schema.json#/$defs/capability"},
+    "tier": {"$ref": "common.schema.json#/$defs/ordinalTier"},
+    "basis": {"type": "string", "enum": ["MEASURED", "INFERRED", "CLAIMED"]},
+    "confidence": {"$ref": "common.schema.json#/$defs/confidence"},
+    "freshness": {"type": "string", "enum": ["FRESH", "AGING", "STALE", "UNKNOWN"]},
+    "activation": {"$ref": "common.schema.json#/$defs/activation"},
+    "evidence_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "conflict_refs": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"type": "string", "pattern": "^C-[A-Za-z0-9._-]+$"}
+    }
+  },
+  "if": {
+    "properties": {"basis": {"const": "MEASURED"}},
+    "required": ["basis"]
+  },
+  "then": {
+    "properties": {"evidence_refs": {"minItems": 1}}
+  }
+}

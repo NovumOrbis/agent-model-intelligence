@@ -1,0 +1,13 @@
+{
+  "source_id": "aider-polyglot",
+  "upstream_repository": "Aider-AI/aider",
+  "upstream_default_branch": "main",
+  "upstream_commit": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "upstream_path": "aider/website/_data/polyglot_leaderboard.yml",
+  "upstream_blob_sha": "1ddb905c42025459745ecbbbc4f07c82f5a1dd4e",
+  "source_sha256": "sha256:85a50b25953512d18ba4bb0c23c0b8e626fcf9a5b52d287644b8a0b44b9535de",
+  "fixture_file": "polyglot_leaderboard.yml",
+  "fixture_sha256": "sha256:f32670ee0e25598614233adc93e4c6782ff4faf9a6b91a3e869777c8fe03f41b",
+  "fixture_subset": true,
+  "fixture_row_count": 2
+}

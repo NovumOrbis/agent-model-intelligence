@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.2.0",
+  "obs_id": "obs-task-level",
+  "subject": {
+    "model_key": "synthetic-labs/reasoner-1",
+    "release": null,
+    "surface_ref": {"surface_kind": "vendor_api", "surface": "api"},
+    "identity_confidence": "HIGH"
+  },
+  "invocation_profile": {
+    "reasoning_config": "unknown",
+    "harness": "synthetic-harness",
+    "harness_version": "2.0",
+    "effort_label": null,
+    "provider_ref": "synthetic-provider"
+  },
+  "harness_ref": {"harness_id": "synthetic-harness", "harness_version": "2.0", "source_label": "Synthetic Harness"},
+  "task_ref": {"task_id": "task-001", "identity_state": "source_local", "revision": null},
+  "source": "synthetic-eval",
+  "benchmark": {"id": "synthetic-task-benchmark", "version": "1.0", "policy_version": "policy-1", "source_label": "synthetic-eval", "harness": "synthetic-harness"},
+  "metric": {"kind": "pass_rate", "value": 1.0, "unit": "fraction", "n": 1, "stddev": null, "source_label": "pass_rate"},
+  "aggregation": {"kind": "task_aggregate", "window_size": 1, "window_unit": "tasks", "population_n": 1},
+  "temporal": {"aggregate_as_of": "2026-08-11T00:00:00Z", "observed_at": "2026-08-11T00:00:01Z", "window_start": "2026-08-11T00:00:00Z", "window_end": "2026-08-11T00:00:01Z"},
+  "as_of": "2026-08-11T00:00:00Z",
+  "fetched_at": "2026-08-11T00:01:00Z",
+  "attribution": "Synthetic execution fixture.",
+  "provenance_ref": "prov-task-level"
+}

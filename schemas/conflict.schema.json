@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "conflict.schema.json",
+  "title": "Conflict",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "claim_type",
+    "model_key",
+    "surface",
+    "positions",
+    "resolution",
+    "authoritative_source",
+    "note"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "id": {"type": "string", "pattern": "^C-[A-Za-z0-9._-]+$"},
+    "claim_type": {"type": "string", "minLength": 1},
+    "model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+    "surface": {"type": "string", "minLength": 1},
+    "positions": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "says", "as_of"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "says": {"type": "string", "minLength": 1},
+          "as_of": {"$ref": "common.schema.json#/$defs/dateTime"}
+        }
+      }
+    },
+    "resolution": {"type": "string", "enum": ["unresolved", "resolved"]},
+    "authoritative_source": {"type": ["string", "null"], "minLength": 1},
+    "note": {"type": "string", "minLength": 1, "maxLength": 4000}
+  }
+}

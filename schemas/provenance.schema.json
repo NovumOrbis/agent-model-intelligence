@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "provenance.schema.json",
+  "title": "Cross-cutting Provenance",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "provenance_ref",
+    "source_id",
+    "source_tier",
+    "endpoint",
+    "as_of",
+    "fetched_at",
+    "acquisition",
+    "source_identity_seen",
+    "resolved_to",
+    "mapping_basis",
+    "attribution",
+    "rights_ref"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"},
+    "source_id": {"type": "string", "minLength": 1},
+    "source_tier": {"type": "integer", "minimum": 1, "maximum": 4},
+    "endpoint": {"type": ["string", "null"], "minLength": 1},
+    "as_of": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Legacy source-time field. It is nullable for 1.2.0 when the source exposes no source time; fetched_at is never substituted as aggregate time."
+    },
+    "fetched_at": {"$ref": "common.schema.json#/$defs/dateTime"},
+    "acquisition": {"$ref": "common.schema.json#/$defs/acquisition"},
+    "source_identity_seen": {"type": "string", "minLength": 1},
+    "resolved_to": {"type": ["string", "null"], "minLength": 1},
+    "mapping_basis": {
+      "type": "string",
+      "enum": ["exact_id", "vendor_declared", "curated", "heuristic"]
+    },
+    "attribution": {"type": "string", "minLength": 1},
+    "rights_ref": {"type": "string", "minLength": 1},
+    "payload_sha256": {
+      "$ref": "common.schema.json#/$defs/contentDigest",
+      "description": "Digest of the exact acquired source payload, using the canonical sha256:<64 lowercase hex> form."
+    },
+    "adapter_version": {"type": "string", "minLength": 1},
+    "source_schema_fingerprint": {"$ref": "common.schema.json#/$defs/contentDigest"},
+    "source_snapshot_id": {"type": ["string", "null"], "minLength": 1}
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {"schema_version": {"const": "1.1.0"}},
+        "required": ["schema_version"]
+      },
+      "then": {
+        "properties": {"as_of": {"$ref": "common.schema.json#/$defs/dateTime"}}
+      }
+    }
+  ]
+}

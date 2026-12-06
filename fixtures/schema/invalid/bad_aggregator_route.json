@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1.0",
+  "surface_kind": "aggregator",
+  "surface": "aggregator-api",
+  "surface_id": "reasoner-1",
+  "label": "Synthetic Reasoner One via aggregator",
+  "availability": "claimed_available",
+  "serving_route": {"provider": "synthetic-provider"},
+  "pricing": null,
+  "context_tokens": null,
+  "lifecycle": [],
+  "provenance_ref": "prov-invalid-route"
+}

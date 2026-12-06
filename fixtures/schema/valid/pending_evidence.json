@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.2.0",
+  "pending_id": "pending-synthetic-001",
+  "source_identity_label": "Unresolved Synthetic Label",
+  "source_id": "synthetic-source-id-001",
+  "task_ref": {"task_id": "source-task-7", "identity_state": "source_local", "revision": "r1"},
+  "harness_ref": {"harness_id": null, "harness_version": null, "source_label": "Unresolved Harness Label"},
+  "invocation_profile": {"reasoning_config": "unknown", "harness": "unknown", "harness_version": null},
+  "benchmark": {"id": "synthetic-pending-benchmark", "version": "1.0", "policy_version": null, "source_label": "synthetic-source", "harness": null},
+  "metric": {"kind": "exact_match", "value": 0.4, "unit": "fraction", "n": 10, "stddev": null, "source_label": "exact_match"},
+  "aggregation": {"kind": "task_aggregate", "window_size": 10, "window_unit": "tasks", "population_n": 10},
+  "temporal": {"aggregate_as_of": null, "observed_at": null, "window_start": null, "window_end": null},
+  "as_of": null,
+  "fetched_at": "2026-08-11T00:04:00Z",
+  "attribution": "Synthetic pending evidence fixture.",
+  "provenance_ref": "prov-pending-synthetic"
+}

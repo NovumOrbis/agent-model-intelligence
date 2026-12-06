@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "trust_id": "ami-public-reference-v3-producer-trust-2026-09-27",
+  "repository": "NovumOrbis/agent-model-intelligence",
+  "workflow_path": ".github/workflows/public-reference-v3.yml",
+  "branch": "main",
+  "trusted_objects": [
+    {
+      "path": "scripts",
+      "type": "tree",
+      "sha": "5b84949a588460ed9a8f6aaea3e245721b556dcc"
+    },
+    {
+      "path": "src",
+      "type": "tree",
+      "sha": "6b7076d92f9d4206ee91cc7c37c3a5777cae5f23"
+    },
+    {
+      "path": "schemas",
+      "type": "tree",
+      "sha": "0a88de5cabac73b0f80c297e802fede553affcbd"
+    },
+    {
+      "path": "public",
+      "type": "tree",
+      "sha": "ef38c8d191788a0f6278e0356b61961aa319475d"
+    },
+    {
+      "path": "data/public-registry",
+      "type": "tree",
+      "sha": "d3c3590ae9f90708260e299f7a2d9ffcafbbb135"
+    },
+    {
+      "path": "fixtures",
+      "type": "tree",
+      "sha": "aed10581f3866a88e88bd7c45a2a5d6ded5b6545"
+    },
+    {
+      "path": "policy",
+      "type": "tree",
+      "sha": "5e2a31a099b7807f3b13805c792bb15324277c0f"
+    },
+    {
+      "path": "pyproject.toml",
+      "type": "blob",
+      "sha": "cac91283b8af675b73af46d46368e28a720f7af4"
+    }
+  ],
+  "workflow_profiles": [
+    {
+      "profile_id": "scheduled-manual-production-v3",
+      "workflow_blob_sha": "a50748f4757ddcf393088a190a4634bc02b6ae1c",
+      "allowed_events": [
+        "schedule",
+        "workflow_dispatch"
+      ]
+    }
+  ]
+}

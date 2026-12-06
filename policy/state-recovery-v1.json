@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "STATE_RECOVERY",
+  "policy_id": "ami-state-recovery-v1",
+  "authorizations": []
+}

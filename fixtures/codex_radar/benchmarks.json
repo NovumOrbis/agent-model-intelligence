@@ -1,0 +1,18 @@
+{
+  "data": [
+    {
+      "id": "deepswe",
+      "name": "DeepSWE",
+      "version": "1.1",
+      "policy_version": "qualified-v1",
+      "rolling_window": 3,
+      "rolling_window_unit": "runs",
+      "status": "published"
+    }
+  ],
+  "meta": {
+    "version": "1.1",
+    "policy_version": "qualified-v1",
+    "as_of": "2026-08-12T00:00:00Z"
+  }
+}

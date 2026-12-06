@@ -1,0 +1,35 @@
+{
+  "aliases": [
+    {
+      "confidence": "HIGH",
+      "id": "openhands-lm-32b-v0.1",
+      "mapping_basis": "exact_id",
+      "source": "aider-polyglot"
+    }
+  ],
+  "display_name": "OpenHands LM v0.1",
+  "editorial_note": "display_name, vendor, family and open_weights are curated labels carried over from the first-tranche registry (2026-08-31) and have no provenance record of their own. Only the surface identifier is provenance-backed.",
+  "family": "openhands-lm",
+  "model_key": "openhands/openhands-lm-32b-v0.1",
+  "open_weights": true,
+  "record_state": "DISCOVERED",
+  "schema_version": "1.1.0",
+  "surfaces": [
+    {
+      "availability": "unknown",
+      "context_tokens": null,
+      "label": null,
+      "lifecycle": [],
+      "note": "C1 canonical identity authority only; first-party model-card identity is retained; runtime availability remains unasserted.",
+      "pricing": null,
+      "provenance_ref": "prov-c1-first-tranche-openhands-lm-32b-v0-1-surface",
+      "schema_version": "1.1.0",
+      "serving_route": null,
+      "surface": "huggingface",
+      "surface_id": "OpenHands/openhands-lm-32b-v0.1",
+      "surface_kind": "local"
+    }
+  ],
+  "vendor": "OpenHands",
+  "weight_view": null
+}

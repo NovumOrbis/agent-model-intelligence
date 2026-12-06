@@ -1,0 +1,4 @@
+# Keep every text file as LF in the working tree on every platform. Snapshot
+# files, fixtures and other inputs are compared and hashed as bytes, and a
+# CRLF checkout would change them. All tracked files are text.
+* text=auto eol=lf

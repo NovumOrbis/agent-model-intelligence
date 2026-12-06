@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-model-intelligence"
+version = "0.1.0"
+description = "Factual, evidence-grounded model-reference data and JSON Schema contract for Agent Model Intelligence (AMI)"
+requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
+dependencies = [
+    "PyYAML==6.0.3",
+]
+
+[project.scripts]
+ami-foundation = "src.foundation_cli:main"
+ami-harness = "src.harness_cli:main"
+
+[tool.setuptools.packages.find]
+include = ["src*", "schemas*"]
+
+[tool.setuptools.package-data]
+schemas = ["*.json"]
+
+[tool.ami]
+schema_version = "1.2.0"

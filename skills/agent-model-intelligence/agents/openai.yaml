@@ -1,0 +1,3 @@
+interface:
+  display_name: "Agent Model Intelligence"
+  short_description: "Query validated AMI evidence without ranking or routing."

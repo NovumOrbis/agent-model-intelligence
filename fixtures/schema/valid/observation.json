@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.1.0",
+  "obs_id": "obs-synthetic-001",
+  "subject": {
+    "model_key": "synthetic-labs/reasoner-1",
+    "release": "u2026-08",
+    "surface_ref": {"surface_kind": "coding_harness", "surface": "synthetic-harness"},
+    "identity_confidence": "HIGH"
+  },
+  "invocation_profile": {
+    "reasoning_config": "max_effort",
+    "harness": "synthetic-harness",
+    "harness_version": "0.4.0"
+  },
+  "source": "synthetic-eval/recorded-fixture",
+  "benchmark": {"id": "synthetic-coding-pass-rate", "version": "1.0", "harness": "synthetic-harness"},
+  "metric": {"kind": "pass_rate", "value": 0.82, "unit": "fraction", "n": 100, "stddev": 0.03},
+  "as_of": "2026-08-10T12:00:00Z",
+  "fetched_at": "2026-08-11T00:00:00Z",
+  "attribution": "Synthetic fixture attribution; no external dataset is asserted.",
+  "provenance_ref": "prov-obs-synthetic-001"
+}

@@ -1,0 +1,67 @@
+name: AUTO-01 bounded snapshot validation
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Safe source mode"
+        required: true
+        type: choice
+        options:
+          - fixture
+          - replay
+        default: fixture
+      model_registry:
+        description: "Path to explicit canonical ModelRecord registry input"
+        required: true
+        type: string
+      dry_run:
+        description: "Validate using disposable local staging"
+        required: true
+        type: boolean
+        default: true
+
+permissions: {}
+
+concurrency:
+  group: auto-01-snapshot-publication
+  cancel-in-progress: false
+
+jobs:
+  gate:
+    name: AUTO-01 safety gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Reject live and publication paths
+        env:
+          MODE: ${{ inputs.mode }}
+          LIVE_REPLAY: ${{ vars.LIVE_REPLAY }}
+        run: |
+          test "$MODE" = fixture || test "$MODE" = replay
+          test "${LIVE_REPLAY:-}" != PASS
+
+  validation:
+    name: AUTO-01 candidate validation
+    needs: gate
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout candidate
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - name: Validate fixture or manual replay
+        env:
+          MODE: ${{ inputs.mode }}
+          MODEL_REGISTRY: ${{ inputs.model_registry }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=(--mode "$MODE" --model-registry "$MODEL_REGISTRY")
+          if [ "$DRY_RUN" = true ]; then args+=(--dry-run); fi
+          python3 -m scripts.auto01_snapshot "${args[@]}"
+
+# A future protected publication job is intentionally absent.  Any remote or
+# public-data publication requires a separate rights decision and authorization.

@@ -1,0 +1,88 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "model_record.schema.json",
+  "title": "ModelRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_key",
+    "display_name",
+    "vendor",
+    "family",
+    "record_state",
+    "aliases",
+    "surfaces",
+    "open_weights",
+    "weight_view"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+    "display_name": {"type": "string", "minLength": 1},
+    "vendor": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "release": {"$ref": "common.schema.json#/$defs/release"},
+    "record_state": {"type": "string", "enum": ["DISCOVERED", "INTELLIGENCE_SUPPORTED"]},
+    "aliases": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source", "id", "mapping_basis", "confidence"],
+        "properties": {
+          "source": {"type": "string", "minLength": 1},
+          "id": {"type": "string", "minLength": 1},
+          "mapping_basis": {
+            "type": "string",
+            "enum": ["exact_id", "vendor_declared", "curated", "heuristic"]
+          },
+          "confidence": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW", "UNKNOWN"]}
+        }
+      }
+    },
+    "surfaces": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"$ref": "surface_entry.schema.json"}
+    },
+    "declared": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "context_tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "provenance_ref"],
+          "properties": {
+            "value": {"type": "integer", "minimum": 1},
+            "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+          }
+        },
+        "max_output_tokens": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["value", "provenance_ref"],
+          "properties": {
+            "value": {"type": "integer", "minimum": 1},
+            "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+          }
+        },
+        "modalities_in": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {"type": "string", "minLength": 1}
+        },
+        "tools": {"type": "boolean"},
+        "structured_output": {"type": "boolean"}
+      }
+    },
+    "open_weights": {"type": "boolean"},
+    "weight_view": {
+      "type": ["string", "null"],
+      "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$"
+    },
+    "editorial_note": {"type": ["string", "null"], "maxLength": 4000}
+  }
+}

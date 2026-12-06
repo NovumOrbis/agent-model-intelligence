@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1.0",
+  "obs_id": "obs-synthetic-foundation",
+  "subject": {"model_key": "synthetic-labs/reasoner-1", "release": null, "surface_ref": {"surface_kind": "vendor_api", "surface": "api"}, "identity_confidence": "HIGH"},
+  "invocation_profile": {"reasoning_config": "unknown", "harness": "unknown", "harness_version": null},
+  "source": "synthetic-eval/foundation",
+  "benchmark": {"id": "synthetic-evidence-only", "version": "1.0", "harness": null},
+  "metric": {"kind": "pass_rate", "value": 0.5, "unit": "fraction", "n": 2, "stddev": null},
+  "as_of": "2026-08-11T00:00:00Z",
+  "fetched_at": "2026-08-11T00:00:00Z",
+  "attribution": "Synthetic Foundation fixture; no external dataset is asserted.",
+  "provenance_ref": "prov-synthetic-observation"
+}

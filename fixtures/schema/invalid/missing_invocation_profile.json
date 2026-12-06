@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.1.0",
+  "obs_id": "obs-invalid-no-invocation",
+  "subject": {
+    "model_key": "synthetic-labs/reasoner-1",
+    "release": null,
+    "surface_ref": null,
+    "identity_confidence": "HIGH"
+  },
+  "source": "synthetic-fixture",
+  "benchmark": {"id": "synthetic-coding-pass-rate", "version": "1.0", "harness": "synthetic-harness"},
+  "metric": {"kind": "pass_rate", "value": 0.5, "unit": "fraction", "n": 10, "stddev": null},
+  "as_of": "2026-08-10T00:00:00Z",
+  "fetched_at": "2026-08-11T00:00:00Z",
+  "attribution": "Synthetic invalid fixture.",
+  "provenance_ref": "prov-invalid-observation"
+}

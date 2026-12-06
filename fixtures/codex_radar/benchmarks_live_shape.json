@@ -1,0 +1,35 @@
+{
+  "default_benchmark": "synthetic-bench",
+  "benchmarks": [
+    {
+      "id": "synthetic-bench",
+      "title": "Synthetic benchmark (default)",
+      "short_title": "Synthetic",
+      "description": "project-authored synthetic catalog entry",
+      "task_count": 2,
+      "scoring_mode": "synthetic-binary",
+      "score_label": "Synthetic pass rate",
+      "rolling_window": 3,
+      "model_config_count": 2,
+      "reference_task_id": null,
+      "reference_url": null,
+      "task_bundle": null,
+      "default": true
+    },
+    {
+      "id": "synthetic-secondary",
+      "title": "Synthetic benchmark (secondary)",
+      "short_title": "Synthetic secondary",
+      "description": "project-authored synthetic non-default catalog entry",
+      "task_count": 5,
+      "scoring_mode": "synthetic-continuous",
+      "score_label": "Synthetic score",
+      "rolling_window": 1,
+      "model_config_count": 1,
+      "reference_task_id": "synthetic-reference-task",
+      "reference_url": "/assets/synthetic/reference.png",
+      "task_bundle": null,
+      "default": false
+    }
+  ]
+}

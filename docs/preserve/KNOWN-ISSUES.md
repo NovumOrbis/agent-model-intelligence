@@ -1,0 +1,21 @@
+# AMI — Known Issues (2026-10-31)
+
+> **Archival note (November 2026).** Historical issue table for the **private development repository** at commit `3bb2440` on 31 October 2026, lightly edited for public archival context. In this November 2026 public archive, Public Reference V2 was retired and omitted, public data was narrowed to 12 models, V3's schedule trigger was removed, and additional frozen-code boundaries found during November 2026 reviews are documented in [`../CURATION-2026-11.md`](../CURATION-2026-11.md) and [`../../SECURITY.md`](../../SECURITY.md).
+
+| Area | Issue | Evidence | Status |
+|---|---|---|---|
+| Data accuracy | Validation is structural (schema, lint, digests, trust chain); no code compares stored context/pricing/lifecycle values with any provider API; a wrong value with a valid `provenance_ref` passes every check | `src/contract_validation.py`, `src/foundation.py`; joint assessment §4.4 | open (by design of the Foundation scope) |
+| Freshness | `freshness_policy: "NOT_EVALUATED"`; V3 refreshes identities only (`never_extract` covers context, pricing, lifecycle…); V2 refreshed only Aider pass rates; curated facts dated 2026-08/09 | `src/foundation.py`, `policy/sources/*.json` | open |
+| Public coverage (at 2026-10-31) | Public Reference V2 held 21 models in the private repo (this November 2026 public archive publishes 12); 2026 frontier models existed only in the private registry with unresolved rights; V3 exposes discovered SDK ids with `null` facts | `public/` policies, `src/auto_onboard/materialize.py`, [`../../data/README.md`](../../data/README.md) | open |
+| V2/V3 trust (at 2026-10-31) | In the private repo `main` matched `producer-trust-v3.json`, not `producer-trust-v2.json`; `reference@v2.2` failed closed by its source logic from 2026-10-17 (derived, not executed) while pre-November docs still presented it as current | tree comparison; `MERGE_READINESS.md` | retired in November 2026 (see ERRATA) |
+| V3 release | consumer `reference/v3` unreleased; `TAG_CREATION_AUTHORIZED=NO`; producer ran daily in the private repo and is unscheduled in this public archive | `reference/v3/README.md`, `.github/workflows/public-reference-v3.yml` | open (unreleased) |
+| Merge-time decisions | two of four `MERGE_READINESS.md` human decisions have no written record | tree search | open (recorded as UNKNOWN in STATUS) |
+| AUTO-ONBOARD audit notes | AO-11 round 2 `PASS_WITH_NOTES` with eight P3 notes (e.g. cross-vendor seed ids under another vendor's namespace; PyYAML not hash-pinned; genesis re-run if all run metadata is deleted) | `docs/auto-onboard/AO11_INDEPENDENT_AUDIT.json`, `MERGE_READINESS.md` | open |
+| ReviewBench | RB-2 "fresh independent review required"; RB-3 real-result smoke not performed; rights `PUBLICATION=NO`; RB-4 work unmerged (`reviewbench/rb4-g0-c1`) | [`../REVIEWBENCH.md`](../REVIEWBENCH.md); private repo | open |
+| Maintenance cost | every new fact class or source needs rights ratification, a trust-manifest rebind and a consumer patch tag; ordinary code changes collide with whole-tree trust pinning (RB-1 relocation) | `MERGE_READINESS.md` "Operational cost of trust pinning"; RB1 corrective | structural |
+| Distribution | V3 consumption requires a GitHub token with Actions and commit/tree read; artifacts expire (90 days V3); tag immutability not platform-enforced | `reference/v3/README.md` | structural |
+| Documentation | an earlier missing-materials note in the private archive said no early integration design was located; study documents 05 and 26 in the recovered study set are that design | private archive index | wording (see ERRATA) |
+| Pushed history | commit-message and author metadata in the private repository's `origin` was preserved there as is; this public archive uses a separate curated Git history | `git log`; [`../CURATION-2026-11.md`](../CURATION-2026-11.md) | recorded |
+| Tests | the test suite was not executed in the 2026-10 review session (environment policy); re-run offline during November 2026 curation | [`../../README.md`](../../README.md#experiments-and-evidence) | closed in November 2026 |
+
+Sources: joint assessment 2026-10-31 §4; blueprint v2 §1.1–1.3; private AMI repository at `3bb2440`.

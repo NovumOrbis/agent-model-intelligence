@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.1.0",
+  "mapping_version": "map-v1",
+  "benchmark_id": "synthetic-coding-pass-rate",
+  "benchmark_version_range": ">=1.0 <2.0",
+  "capability": "coding.general",
+  "evidence_strength": "strong",
+  "direction": "higher_is_better",
+  "tiering": {
+    "basis": "within-source-thresholds",
+    "VERY_STRONG": ">=0.90",
+    "STRONG": ">=0.75",
+    "MODERATE": ">=0.50",
+    "WEAK": ">=0.25",
+    "VERY_WEAK": "<0.25"
+  },
+  "notes": "Synthetic rule for schema validation only; no capability dataset is asserted."
+}

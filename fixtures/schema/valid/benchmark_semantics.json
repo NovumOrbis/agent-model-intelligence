@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.1.0",
+  "benchmark_id": "synthetic-coding-pass-rate",
+  "metric_kind": "pass_rate",
+  "population": "synthetic evaluation population",
+  "comparability": "within-source-and-version-only",
+  "harness_sensitivity": "scaffold_sensitive",
+  "does_measure": ["coding.general", "agentic.tool_use"],
+  "does_not_measure": ["frontend.visual_design", "review.defect_finding"]
+}

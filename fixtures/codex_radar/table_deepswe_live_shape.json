@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "benchmark_id": "synthetic-bench",
+  "benchmarks": [
+    {
+      "id": "synthetic-bench",
+      "title": "Synthetic benchmark (default)",
+      "short_title": "Synthetic",
+      "description": "project-authored synthetic table benchmark entry",
+      "task_count": 2,
+      "scoring_mode": "synthetic-binary",
+      "score_label": "Synthetic pass rate",
+      "rolling_window": 3,
+      "model_config_count": 2,
+      "reference_task_id": null,
+      "reference_url": null,
+      "task_bundle": null,
+      "default": true
+    }
+  ],
+  "combos": [
+    {"model": "gpt-5.6-luna", "effort": "high"},
+    {"model": "gpt-5.6-luna", "effort": "max"}
+  ],
+  "tier_windows_usd": {"plus": 10.0, "pro-5x": 50.0, "pro-20x": 200.0},
+  "token_pricing": {
+    "version": "synthetic-pricing-v1",
+    "observed_at": "2026-01-02T00:00:00Z",
+    "basis": "synthetic fixture value",
+    "source": "https://example.invalid/pricing",
+    "usd_per_million": {
+      "gpt-5.6-luna": {"input": 1.0, "cached_input": 0.1, "output": 4.0}
+    }
+  },
+  "tasks": [
+    {"id": "task-alpha", "title": "Synthetic task A", "language": "python", "repo": "https://example.invalid/repo", "category": "synthetic-a"},
+    {"id": "task-beta", "title": "Synthetic task B", "language": "go", "repo": "https://example.invalid/repo", "category": "synthetic-b"}
+  ],
+  "baseline_generated_at": "2026-01-02T03:04:05.678901+00:00",
+  "discrimination_generated_at": "2026-01-01T12:00:00+00:00",
+  "rolling_window": 3,
+  "scoring_mode": "synthetic-binary",
+  "score_label": "Synthetic pass rate",
+  "benchmark_policy_version": "synthetic-policy-v1",
+  "cells": {
+    "task-alpha|gpt-5.6-luna|high": {
+      "st": "open",
+      "n": 3,
+      "p": 1,
+      "score_sum": 1.0,
+      "rate": 0.333,
+      "total_n": 6,
+      "total_p": 3,
+      "total_score": 3.0,
+      "last_graded_at": "2026-01-02T03:00:00+00:00",
+      "cost": 0.05,
+      "min": 7,
+      "mult": 1.5,
+      "src": "synthetic"
+    },
+    "task-alpha|unknown/model-x|max": {
+      "st": "cooldown",
+      "n": 3,
+      "p": 0,
+      "score_sum": 0.0,
+      "rate": 0.0,
+      "total_n": 5,
+      "total_p": 0,
+      "total_score": 0.0,
+      "last_graded_at": "2026-01-02T02:59:00+00:00",
+      "cost": 0.25,
+      "min": 9,
+      "mult": 2.0,
+      "src": "synthetic"
+    },
+    "task-beta|unknown/model-x|low": {
+      "st": "running",
+      "n": 0,
+      "p": 0,
+      "score_sum": 0.0,
+      "rate": null,
+      "total_n": 0,
+      "total_p": 0,
+      "total_score": 0.0,
+      "src": "synthetic"
+    },
+    "task-beta|unknown/model-x|medium": {
+      "st": "leased",
+      "n": 1,
+      "p": 1,
+      "score_sum": 1.0,
+      "rate": 1.0,
+      "total_n": 2,
+      "total_p": 2,
+      "total_score": 2.0,
+      "last_graded_at": "2026-01-02T02:58:00+00:00",
+      "src": "synthetic"
+    }
+  }
+}

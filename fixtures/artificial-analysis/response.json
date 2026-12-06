@@ -1,0 +1,65 @@
+{
+  "tier": "free",
+  "intelligence_index_version": 4.1,
+  "pagination": {
+    "page": 1,
+    "page_size": 2,
+    "total_pages": 1,
+    "has_more": false
+  },
+  "data": [
+    {
+      "id": "aa-fixture-model-001",
+      "name": "Fixture Reasoning Model",
+      "slug": "fixture-reasoning-model",
+      "release_date": "2026-01-15",
+      "model_creator": {"id": "creator-fixture-001", "name": "Fixture Labs"},
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 73.4,
+        "artificial_analysis_coding_index": 78.1,
+        "artificial_analysis_agentic_index": 69.2
+      },
+      "artificial_analysis_intelligence_index_cost": {
+        "total_cost": 0.12,
+        "cost_per_task": {"total_cost": 0.12}
+      },
+      "pricing": {
+        "price_1m_input_tokens": 1.0,
+        "price_1m_output_tokens": 4.0,
+        "price_1m_cache_hit_tokens": null,
+        "price_1m_cache_write_tokens": null
+      },
+      "performance": {
+        "median_output_tokens_per_second": 16.5,
+        "median_time_to_first_token_seconds": 0.5,
+        "median_time_to_first_answer_token_seconds": 1.2,
+        "median_end_to_end_response_time_seconds": 3.4
+      }
+    },
+    {
+      "id": "aa-fixture-model-002",
+      "name": "Fixture Multilingual Model",
+      "slug": "fixture-multilingual-model",
+      "release_date": null,
+      "model_creator": null,
+      "evaluations": {
+        "artificial_analysis_intelligence_index": 61.0,
+        "artificial_analysis_coding_index": null,
+        "artificial_analysis_agentic_index": null
+      },
+      "artificial_analysis_intelligence_index_cost": null,
+      "pricing": {
+        "price_1m_input_tokens": 0.2,
+        "price_1m_output_tokens": 0.8,
+        "price_1m_cache_hit_tokens": null,
+        "price_1m_cache_write_tokens": null
+      },
+      "performance": {
+        "median_output_tokens_per_second": null,
+        "median_time_to_first_token_seconds": null,
+        "median_time_to_first_answer_token_seconds": null,
+        "median_end_to_end_response_time_seconds": null
+      }
+    }
+  ]
+}

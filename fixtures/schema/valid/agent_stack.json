@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.1.0",
+  "stack_id": "synthetic-web-build",
+  "stack_version": "1.0.0",
+  "name": "Synthetic web build stack",
+  "use_case": "frontend_web_app",
+  "tags": ["frontend", "synthetic"],
+  "snapshot_ref": {
+    "snapshot_id": "test-0001",
+    "content_digest": "sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+    "mapping_version": "map-v1"
+  },
+  "harness": {"name": "synthetic-harness", "version": "0.4.0"},
+  "roles": [
+    {
+      "role": "planner",
+      "workload": "ARCH",
+      "model_key": "synthetic-labs/reasoner-1",
+      "release": "u2026-08",
+      "surface_ref": {"surface_kind": "aggregator", "surface": "aggregator-api"},
+      "serving_route": {"provider": "synthetic-route-provider", "route_id": "reasoner-1-standard"},
+      "invocation_profile": {
+        "reasoning_config": "high_effort",
+        "harness": "synthetic-harness",
+        "harness_version": "0.4.0"
+      },
+      "assignment_basis": "PROXY_EVIDENCE",
+      "evidence_refs": ["obs-synthetic-001"],
+      "note": "Proxy only; reasoning.architecture: UNKNOWN."
+    },
+    {
+      "role": "implementer",
+      "workload": "SWE",
+      "model_key": "synthetic-labs/reasoner-1",
+      "surface_ref": {"surface_kind": "coding_harness", "surface": "synthetic-harness"},
+      "assignment_basis": "EVIDENCE_SUPPORTED",
+      "evidence_refs": ["obs-synthetic-001"],
+      "note": "Synthetic evidence-supported fixture role."
+    },
+    {
+      "role": "review",
+      "workload": "REVIEW",
+      "model_key": "synthetic-labs/reasoner-1",
+      "assignment_basis": "AUTHOR_JUDGEMENT",
+      "evidence_refs": [],
+      "note": "No admissible review evidence exists; author judgement only."
+    }
+  ],
+  "tested": {"date": "2026-08-11", "scale": "regular", "by": "fixture-author"},
+  "cost_tier": "$$",
+  "quality_tier": null,
+  "provenance": {"author": "fixture-author", "license": "CC-BY-4.0", "created": "2026-08-11"},
+  "notes": "Synthetic stack fixture only."
+}

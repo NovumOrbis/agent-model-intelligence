@@ -1,0 +1,12 @@
+{
+  "source_id": "artificial-analysis-language",
+  "endpoint": "https://artificialanalysis.ai/api/v2/language/models/free",
+  "source_contract_version": "off02-artificial-analysis-contract-1.0.0",
+  "adapter_version": "off02-artificial-analysis-adapter-1.0.0",
+  "tier": "free",
+  "fixture_file": "response.json",
+  "fixture_sha256": "sha256:eb310efc512138a39c1842878cd8fd67f89422f822424d11bfdfa504b72b5187",
+  "fixture_subset": true,
+  "fixture_model_count": 2,
+  "fixture_page_count": 1
+}

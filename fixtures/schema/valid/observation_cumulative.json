@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.2.0",
+  "obs_id": "obs-cumulative",
+  "subject": {"model_key": "synthetic-labs/reasoner-1", "release": null, "surface_ref": null, "identity_confidence": "HIGH"},
+  "invocation_profile": {"reasoning_config": "unknown", "harness": "unknown", "harness_version": null},
+  "harness_ref": {"harness_id": null, "harness_version": null, "source_label": null},
+  "task_ref": null,
+  "source": "synthetic-windowed",
+  "benchmark": {"id": "synthetic-windowed", "version": "1.0", "policy_version": null, "source_label": "synthetic-windowed", "harness": null},
+  "metric": {"kind": "throughput", "value": 11.0, "unit": "tasks/hour", "n": 300, "stddev": null, "source_label": "throughput_cumulative"},
+  "aggregation": {"kind": "cumulative", "window_size": null, "window_unit": null, "population_n": 300},
+  "temporal": {"aggregate_as_of": "2026-08-11T00:00:00Z", "observed_at": null, "window_start": null, "window_end": "2026-08-11T00:00:00Z"},
+  "as_of": "2026-08-11T00:00:00Z",
+  "fetched_at": "2026-08-11T00:02:00Z",
+  "attribution": "Synthetic cumulative fixture.",
+  "provenance_ref": "prov-cumulative"
+}

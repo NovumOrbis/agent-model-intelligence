@@ -1,0 +1,42 @@
+{
+  "benchmark": {
+    "id": "deepswe",
+    "name": "DeepSWE",
+    "version": "1.1",
+    "policy_version": "qualified-v1",
+    "rolling_window": 3,
+    "rolling_window_unit": "runs"
+  },
+  "source_generated_at": "2026-08-12T00:00:00Z",
+  "rows": [
+    {
+      "task_id": "task-alpha",
+      "model_id": "openai/gpt-5.6-luna",
+      "model_label": "GPT-5.6 Luna",
+      "effort": "high",
+      "status": "scored",
+      "recent": {"rate": 0.6666666667, "n": 3},
+      "cumulative": {"passed": 2, "total": 4},
+      "graded_at": "2026-08-11T23:50:00Z",
+      "iq": 71,
+      "min": 12
+    },
+    {
+      "task_id": "task-alpha",
+      "model_id": "unknown/model-x",
+      "model_label": "GPT-5.6 Luna",
+      "effort": "max",
+      "status": "graded",
+      "recent": {"rate": 0.0, "n": 3},
+      "cumulative": {"passed": 0, "total": 4},
+      "graded_at": "2026-08-11T23:51:00Z"
+    },
+    {
+      "task_id": "task-beta",
+      "model_id": "unknown/model-x",
+      "model_label": "Unknown Source Label",
+      "effort": "max",
+      "status": "queued"
+    }
+  ]
+}

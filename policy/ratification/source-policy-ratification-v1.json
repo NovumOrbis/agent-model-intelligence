@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "RATIFICATION",
+  "ratification_id": "ami-auto-onboard-ratification-v1",
+  "decisions": [
+    "HD_1=APPROVED_NARROW_SOURCE_POLICY",
+    "HD_2=APPROVED_EXACT_MATCH_ONLY",
+    "HD_3=APPROVED_NO_AUTO_INTELLIGENCE_PROMOTION",
+    "HD_4=APPROVED_REVIEWED_CATCHUP_PLUS_FUTURE_AUTO"
+  ],
+  "authorized_by": "AMI maintainer AUTO-ONBOARD-1 V3 implementation authorization (2026-09-27)",
+  "ratified_at": "2026-09-27",
+  "policies": [
+    {
+      "path": "policy/sources/openai-python-sdk.json",
+      "policy_id": "ami-source-policy-openai-python-sdk",
+      "policy_sha256": "sha256:3e85290abd19d398b389f30049d93431e2ee9211293630758083fe62a4d0bd41"
+    },
+    {
+      "path": "policy/sources/anthropic-sdk-python.json",
+      "policy_id": "ami-source-policy-anthropic-sdk-python",
+      "policy_sha256": "sha256:9c06dab5e1ad09f3beef4612f23623e53d765a70cf43f64cb42970b163fe189f"
+    },
+    {
+      "path": "policy/catchup-v1.json",
+      "policy_id": "ami-catchup-v1",
+      "policy_sha256": "sha256:dff8323683560fd3340c2022b8d5b4146b5982363a5e7e3dac9d9d2f2d40873e"
+    },
+    {
+      "path": "policy/activation-v1.json",
+      "policy_id": "ami-auto-onboard-activation-v1",
+      "policy_sha256": "sha256:cc01a0c9e9cc07ccde48a84635c5a1f7cd0a46387ea1a62e1e1e96b9d3bfdd2a"
+    },
+    {
+      "path": "policy/identity-exceptions-v1.json",
+      "policy_id": "ami-identity-exceptions-v1",
+      "policy_sha256": "sha256:b058d58bbfbdaf2c9e949d7ae95ce907bde34b3ae133af80926f9fece80b5bdd"
+    },
+    {
+      "path": "policy/state-predecessors-v1.json",
+      "policy_id": "ami-state-predecessors-v1",
+      "policy_sha256": "sha256:8acd9674975761bb1a2d8567e7481b226c68fac6fad34a5a9201bfec575a618f"
+    },
+    {
+      "path": "policy/state-recovery-v1.json",
+      "policy_id": "ami-state-recovery-v1",
+      "policy_sha256": "sha256:cd6e1af753a66a018584fd55b63f535c52c3d561789454dbf77e0f5baa90d568"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "leaderboards": [
+    {
+      "name": "bash-only",
+      "results": [
+        {
+          "agent": "Fixture Bash Agent",
+          "agent_org": "Fixture Org",
+          "checked": false,
+          "cost": 0.42,
+          "date": "2026-01-03",
+          "folder": "20260103_fixture_bash_claude",
+          "instance_calls": 31.0,
+          "instance_cost": 0.42,
+          "logo": ["fixture.svg"],
+          "logs": "logs/fixture-bash",
+          "mini-swe-agent_version": "0.1.0",
+          "model_display": "Claude Fixture",
+          "model_org": "Fixture Model Org",
+          "model_release_date": 20260101,
+          "name": "Fixture Bash Agent + Claude",
+          "os_model": false,
+          "os_system": true,
+          "per_instance_details": null,
+          "reasoning_effort": null,
+          "resolved": 44.5,
+          "site": "https://example.invalid/fixture-bash",
+          "tags": ["Model: claude-fixture", "Org: Fixture Org", "System: Attempts - 1"],
+          "trajs": "trajs/fixture-bash",
+          "trajs_docent": false,
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "Multilingual",
+      "results": [
+        {
+          "agent": "Fixture Polyglot System",
+          "agent_org": null,
+          "checked": null,
+          "cost": null,
+          "date": "2026-02-14",
+          "folder": "20260214_fixture_polyglot_model-a",
+          "instance_calls": null,
+          "instance_cost": null,
+          "logo": null,
+          "logs": null,
+          "model_display": "Model A",
+          "model_org": "Example Research",
+          "model_release_date": null,
+          "name": "Fixture Polyglot System + Model A",
+          "os_model": false,
+          "os_system": true,
+          "per_instance_details": null,
+          "reasoning_effort": "medium",
+          "resolved": 51.25,
+          "site": ["https://example.invalid/fixture-polyglot"],
+          "tags": ["Model: model-a", "Model: model-b", "System: Attempts - 2+"],
+          "trajs": null,
+          "trajs_docent": "https://example.invalid/docent/polyglot",
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "Test",
+      "results": [
+        {
+          "agent": "Fixture Test System",
+          "agent_org": "Fixture Org",
+          "checked": false,
+          "cost": 1.25,
+          "date": "2026-03-01",
+          "folder": "20260301_fixture_test_model-c",
+          "instance_calls": 48.0,
+          "instance_cost": 1.25,
+          "logo": [],
+          "logs": false,
+          "model_display": "Model C",
+          "model_org": null,
+          "model_release_date": 20260228,
+          "name": "Fixture Test System + Model C",
+          "os_model": true,
+          "os_system": false,
+          "per_instance_details": {"repo__issue-1": {"api_calls": 3, "cost": 0.1, "resolved": true}},
+          "reasoning_effort": null,
+          "resolved": 66.0,
+          "site": null,
+          "tags": ["Model: model-c", "Org: Fixture Org"],
+          "trajs": false,
+          "trajs_docent": false,
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "Verified",
+      "results": [
+        {
+          "agent": "Fixture Live Agent",
+          "agent_org": "Fixture Lab",
+          "checked": true,
+          "cost": 0.93,
+          "date": "2026-04-05",
+          "folder": "20260405_fixtureliveagent_claude-fixture-medium",
+          "instance_calls": 52.0,
+          "instance_cost": 0.93,
+          "logo": ["fixture-live.svg"],
+          "logs": "logs/verified",
+          "mini-swe-agent_version": "1.0.0",
+          "model_display": "Claude Fixture",
+          "model_org": "Fixture Model Org",
+          "model_release_date": 20260330,
+          "name": "Fixture Live Agent + Claude Fixture medium",
+          "os_model": false,
+          "os_system": true,
+          "per_instance_details": {"repo__issue-2": {"api_calls": 4, "cost": 0.2, "resolved": false}},
+          "reasoning_effort": "medium",
+          "resolved": 70.0,
+          "site": "https://example.invalid/verified",
+          "tags": ["Model: claude-fixture", "Org: Fixture Lab", "System: Attempts - 1"],
+          "trajs": "trajs/verified",
+          "trajs_docent": false,
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "Lite",
+      "results": [
+        {
+          "agent": "Fixture Repair v1.0",
+          "agent_org": null,
+          "checked": "false (See README.md for info on how to get your results verified)",
+          "cost": null,
+          "date": "2026-05-06",
+          "folder": "20260506_fixturerepair_model-a-model-b",
+          "instance_calls": null,
+          "instance_cost": null,
+          "logo": null,
+          "logs": "logs/lite",
+          "model_display": "Model A + Model B",
+          "model_org": null,
+          "model_release_date": null,
+          "name": "Fixture Repair v1.0 + Model A + Model B",
+          "os_model": false,
+          "os_system": true,
+          "per_instance_details": null,
+          "reasoning_effort": null,
+          "resolved": 60.0,
+          "site": null,
+          "tags": ["Model: model-a", "Model: model-b", "System: Attempts - 2+"],
+          "trajs": null,
+          "trajs_docent": false,
+          "warning": null
+        }
+      ]
+    },
+    {
+      "name": "Multimodal",
+      "results": [
+        {
+          "agent": "Fixture GUI Agent",
+          "agent_org": "Fixture GUI Lab",
+          "checked": true,
+          "cost": 2.0,
+          "date": "2026-06-07",
+          "folder": "20260607_fixtureguiagent_model-d",
+          "instance_calls": 60.0,
+          "instance_cost": 2.0,
+          "logo": ["fixture-gui.svg"],
+          "logs": "logs/multimodal",
+          "model_display": "Model D",
+          "model_org": "Fixture Vision",
+          "model_release_date": null,
+          "name": "Fixture GUI Agent + Model D",
+          "os_model": false,
+          "os_system": true,
+          "per_instance_details": null,
+          "reasoning_effort": "high",
+          "resolved": 30.0,
+          "site": "https://example.invalid/multimodal",
+          "tags": ["Model: model-d", "Org: Fixture GUI Lab", "System: Attempts - 1"],
+          "trajs": "trajs/multimodal",
+          "trajs_docent": false,
+          "warning": null
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.1.0",
+  "model_key": "synthetic-labs/reasoner-1",
+  "capability": "coding.general",
+  "tier": "STRONG",
+  "basis": "MEASURED",
+  "confidence": "HIGH",
+  "freshness": "FRESH",
+  "activation": "ROUTING_ACTIVE",
+  "evidence_refs": [],
+  "conflict_refs": []
+}

@@ -1,0 +1,54 @@
+{
+  "model_records": [
+    {
+      "schema_version": "1.2.0",
+      "model_key": "openai/gpt-5.6-luna",
+      "display_name": "GPT-5.6 Luna",
+      "vendor": "OpenAI",
+      "family": "gpt",
+      "record_state": "DISCOVERED",
+      "aliases": [
+        {
+          "source": "codex-radar",
+          "id": "openai/gpt-5.6-luna",
+          "mapping_basis": "exact_id",
+          "confidence": "HIGH"
+        }
+      ],
+      "surfaces": [
+        {
+          "schema_version": "1.2.0",
+          "surface_kind": "aggregator",
+          "surface": "codex-radar",
+          "surface_id": "openai/gpt-5.6-luna",
+          "label": "GPT-5.6 Luna",
+          "availability": "claimed_available",
+          "serving_route": null,
+          "pricing": null,
+          "context_tokens": null,
+          "lifecycle": [],
+          "provenance_ref": "prov-auto01-registry-luna"
+        }
+      ],
+      "open_weights": false,
+      "weight_view": null
+    }
+  ],
+  "provenance": [
+    {
+      "schema_version": "1.2.0",
+      "provenance_ref": "prov-auto01-registry-luna",
+      "source_id": "auto01-operator-registry",
+      "source_tier": 1,
+      "endpoint": null,
+      "as_of": "2026-08-07T00:00:00Z",
+      "fetched_at": "2026-08-07T00:00:00Z",
+      "acquisition": "CURATED",
+      "source_identity_seen": "openai/gpt-5.6-luna",
+      "resolved_to": "openai/gpt-5.6-luna",
+      "mapping_basis": "exact_id",
+      "attribution": "Explicit AUTO-01 operator-supplied canonical registry input.",
+      "rights_ref": "private-bootstrap-rights-unresolved"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "harness_request_v0.schema.json",
+  "title": "AMI harness protocol request 0.1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["protocol_version", "operation", "arguments"],
+  "properties": {
+    "protocol_version": {"const": "0.1.0"},
+    "request_id": {"type": "string", "minLength": 1},
+    "operation": {"type": "string", "minLength": 1},
+    "arguments": {"type": "object", "additionalProperties": true}
+  }
+}

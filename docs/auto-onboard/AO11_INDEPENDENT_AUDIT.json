@@ -1,0 +1,91 @@
+{
+  "auditor": "independent auditor agent (separate context; fresh clone; remote read-only)",
+  "evidence_id": "ami-auto-onboard-1-ao11-independent-audit",
+  "final_verdict": "PASS_WITH_NOTES",
+  "merge_gate": "HUMAN MERGE-TIME DECISION in docs/auto-onboard/MERGE_READINESS.md must be taken and recorded before any merge.",
+  "recorded_at": "2026-09-27",
+  "rounds": [
+    {
+      "findings": {
+        "P1-1": "Merge rebinds V2-pinned trees; v2.2 consumers go stale then fail after ~20 post-merge V2 runs; consequence undisclosed and hidden by a transformed test.",
+        "P2-1": "Identity class carried from state; a digest-consistent tampered state could publish a deferred ID.",
+        "P2-2": "Output guard could wedge production on coincidental vocabulary tokens.",
+        "P2-3": "Genesis allowed when successful non-matching-profile V3 runs exist in the window.",
+        "P3": [
+          "evidence units expose raw pointers for uncleared units",
+          "deferred IDs inflated withheld count",
+          "rights re-check has no ancestry check",
+          "cross-vendor exact seed surface ID becomes new model",
+          "some failures produced no exceptions artifact",
+          "trust pinning operational cost",
+          "PyYAML not hash-pinned"
+        ]
+      },
+      "open": {
+        "P0": 0,
+        "P1": 1,
+        "P2": 3,
+        "P3": 7
+      },
+      "round": 1,
+      "subject": {
+        "branch": "auto-onboard/v3",
+        "sha": "0144e4fc3b30daec40b2441c2c5d9ed1d6f6e2eb"
+      },
+      "verdict": "FAIL"
+    },
+    {
+      "areas": {
+        "consumer_isolation": "PASS",
+        "historical_flood": "PASS (live: 21 seed + exactly 6 catch-up; 71 deferred, none public)",
+        "identity": "PASS",
+        "producer_trust": "PASS",
+        "rights_confidentiality": "PASS",
+        "rights_self_authorization": "PASS",
+        "scope": "PASS",
+        "seed_stability": "PASS (identical to V2 on live Aider input)",
+        "state_recovery": "PASS_WITH_NOTES",
+        "tests": "PASS (626 OK; validate_all 36/36; validate_migrated 136/136)",
+        "v3_schema": "PASS",
+        "zero_git_mutation": "PASS"
+      },
+      "closed": {
+        "P1-1": "CLOSED by disclosure (docs/auto-onboard/MERGE_READINESS.md) and explicit regression test; merge-gate condition: the human merge-time decision must be taken and recorded before any merge",
+        "P2-1": "FIXED (classification re-derived from Git policy; mismatch withheld)",
+        "P2-2": "FIXED (guard scoped; no wedge)",
+        "P2-3": "FIXED (any successful V3 run blocks genesis)",
+        "P3-2": "FIXED",
+        "P3-5": "FIXED"
+      },
+      "not_verified": [
+        "real GitHub Actions production behaviour (merge not authorized; simulated)",
+        "fork-commit behaviour behind P3-3 (inferred)",
+        "previous values of tags v1/v2/v2.1 (no pre-supplied baseline; unchanged between audit rounds and equal to the implementer's start-of-session listing)"
+      ],
+      "open": {
+        "P0": 0,
+        "P1": 0,
+        "P2": 0,
+        "P3": 8
+      },
+      "open_p3": {
+        "P3-1": "evidence units show raw commit/blob pointers for uncleared units (no identifier disclosure)",
+        "P3-10": "genesis can re-run inside the Git window if all run metadata is deleted (documented residual)",
+        "P3-3": "evidence re-check does not verify default-branch ancestry (requires compromised trusted producer; documented residual)",
+        "P3-4": "cross-vendor exact seed surface ID becomes a new public model under the other vendor namespace",
+        "P3-6": "operational cost of whole-tree trust pinning for later policy edits (documented)",
+        "P3-7": "PyYAML installed without hash pinning (existing pattern; documented)",
+        "P3-8": "guard exempts purely alphabetic tokens, Aider row values, schema vocabulary and seed strings; unratified IDs are protected structurally (digest-only), no leak path found; suggestion: keep vendor-prefixed forms always guarded",
+        "P3-9": "a later human seed edit adding a published auto model's ID withdraws it (CLASSIFICATION_MISMATCH, alerted)"
+      },
+      "round": 2,
+      "subject": {
+        "branch": "auto-onboard/v3",
+        "sha": "6f8858a8c1948bd8bdcd0c998dab91141d884267",
+        "tree": "fb66a512807f1c0879981902c173ada3415d5beb"
+      },
+      "verdict": "PASS_WITH_NOTES"
+    }
+  ],
+  "schema_version": "1.0.0"
+}

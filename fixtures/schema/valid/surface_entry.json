@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.1.0",
+  "surface_kind": "local",
+  "surface": "local-runtime",
+  "surface_id": "reasoner-1-q4",
+  "label": "Local Reasoner One",
+  "availability": "unknown",
+  "serving_route": null,
+  "pricing": null,
+  "context_tokens": 64000,
+  "lifecycle": [],
+  "provenance_ref": "prov-local-surface",
+  "note": "Synthetic local surface."
+}

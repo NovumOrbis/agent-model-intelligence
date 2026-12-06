@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.1.0",
+  "model_key": "synthetic-labs/reasoner-1",
+  "display_name": "Synthetic Reasoner One",
+  "vendor": "Synthetic Labs",
+  "family": "reasoner",
+  "record_state": "INTELLIGENCE_SUPPORTED",
+  "aliases": [],
+  "surfaces": [],
+  "open_weights": false,
+  "weight_view": null,
+  "model_score": 87.5
+}

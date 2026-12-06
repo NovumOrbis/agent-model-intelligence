@@ -1,0 +1,35 @@
+{
+  "aliases": [
+    {
+      "confidence": "HIGH",
+      "id": "gpt-4.1-nano",
+      "mapping_basis": "exact_id",
+      "source": "aider-polyglot"
+    }
+  ],
+  "display_name": "GPT-4.1 nano",
+  "editorial_note": "display_name, vendor, family and open_weights are curated labels carried over from the first-tranche registry (2026-08-31) and have no provenance record of their own. Only the surface identifier is provenance-backed.",
+  "family": "gpt",
+  "model_key": "openai/gpt-4.1-nano",
+  "open_weights": false,
+  "record_state": "DISCOVERED",
+  "schema_version": "1.1.0",
+  "surfaces": [
+    {
+      "availability": "unknown",
+      "context_tokens": null,
+      "label": null,
+      "lifecycle": [],
+      "note": "C1 canonical identity authority only; runtime availability and capability evidence remain unasserted.",
+      "pricing": null,
+      "provenance_ref": "prov-c1-first-tranche-gpt-4-1-nano-surface",
+      "schema_version": "1.1.0",
+      "serving_route": null,
+      "surface": "api",
+      "surface_id": "gpt-4.1-nano",
+      "surface_kind": "vendor_api"
+    }
+  ],
+  "vendor": "OpenAI",
+  "weight_view": null
+}

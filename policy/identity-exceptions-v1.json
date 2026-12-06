@@ -1,0 +1,6 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "IDENTITY_EXCEPTIONS",
+  "policy_id": "ami-identity-exceptions-v1",
+  "entries": []
+}

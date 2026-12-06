@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "surface_entry.schema.json",
+  "title": "SurfaceEntry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "surface_kind",
+    "surface",
+    "surface_id",
+    "label",
+    "availability",
+    "serving_route",
+    "pricing",
+    "context_tokens",
+    "lifecycle",
+    "provenance_ref"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "surface_kind": {"$ref": "common.schema.json#/$defs/surfaceKind"},
+    "surface": {"type": "string", "minLength": 1},
+    "surface_id": {"type": ["string", "null"], "minLength": 1},
+    "label": {"type": ["string", "null"], "minLength": 1},
+    "availability": {"$ref": "common.schema.json#/$defs/availability"},
+    "serving_route": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["provider", "route_id"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "route_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "pricing": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["input_per_mtok", "output_per_mtok", "currency", "scope", "as_of", "provenance_ref"],
+      "properties": {
+        "input_per_mtok": {"type": "number", "minimum": 0},
+        "output_per_mtok": {"type": "number", "minimum": 0},
+        "currency": {"type": "string", "pattern": "^[A-Z]{3}$"},
+        "scope": {"type": "string", "enum": ["list", "route"]},
+        "as_of": {"$ref": "common.schema.json#/$defs/dateTime"},
+        "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+      }
+    },
+    "context_tokens": {"type": ["integer", "null"], "minimum": 1},
+    "lifecycle": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["state", "retires_no_sooner_than", "announced", "retires", "provenance_ref"],
+            "properties": {
+              "state": {"const": "floor"},
+              "retires_no_sooner_than": {"$ref": "common.schema.json#/$defs/date"},
+              "announced": {"type": "null"},
+              "retires": {"type": "null"},
+              "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+            }
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["state", "retires_no_sooner_than", "announced", "retires", "provenance_ref"],
+            "properties": {
+              "state": {"const": "announced"},
+              "retires_no_sooner_than": {"type": "null"},
+              "announced": {"$ref": "common.schema.json#/$defs/date"},
+              "retires": {"$ref": "common.schema.json#/$defs/date"},
+              "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+            }
+          }
+        ]
+      }
+    },
+    "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"},
+    "note": {"type": ["string", "null"], "maxLength": 4000}
+  },
+  "if": {
+    "properties": {"surface_kind": {"const": "aggregator"}},
+    "required": ["surface_kind"]
+  },
+  "then": {
+    "properties": {
+      "serving_route": {
+        "anyOf": [
+          {"$ref": "common.schema.json#/$defs/servingRoute"},
+          {"type": "null"}
+        ]
+      }
+    }
+  },
+  "else": {
+    "properties": {"serving_route": {"type": "null"}}
+  }
+}

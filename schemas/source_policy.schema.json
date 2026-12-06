@@ -1,0 +1,127 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "source_policy.schema.json",
+  "title": "AUTO-ONBOARD-1 authoritative source policy (identity + narrow source-level rights)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "policy_version", "source_id", "status", "tier", "vendor",
+               "repository", "approved_path", "identity", "extracted_fact_classes", "never_extract",
+               "license_policy", "rights", "baseline"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+    "policy_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+    "status": {"type": "string", "enum": ["ACTIVE", "SUSPENDED", "REVOKED"]},
+    "tier": {"type": "string", "const": "AUTHORITATIVE_IDENTITY"},
+    "vendor": {
+      "type": "object", "additionalProperties": false, "required": ["name", "key_namespace"],
+      "properties": {
+        "name": {"type": "string", "minLength": 1},
+        "key_namespace": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]*$"}
+      }
+    },
+    "repository": {
+      "type": "object", "additionalProperties": false,
+      "required": ["host", "owner", "name", "repository_id", "node_id", "default_branch"],
+      "properties": {
+        "host": {"type": "string", "const": "github.com"},
+        "owner": {"type": "string", "minLength": 1},
+        "name": {"type": "string", "minLength": 1},
+        "repository_id": {"type": "integer", "minimum": 1},
+        "node_id": {"type": "string", "minLength": 1},
+        "default_branch": {"type": "string", "minLength": 1}
+      }
+    },
+    "approved_path": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "parser_contract", "symbol", "allowed_fields", "max_bytes", "max_ids"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1},
+        "parser_contract": {"type": "string", "enum": ["python-typealias-literal/1", "python-typealias-union-literal-str/1"]},
+        "symbol": {"type": "string", "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"},
+        "allowed_fields": {"type": "array", "minItems": 1, "maxItems": 1, "items": {"type": "string", "const": "model_id"}},
+        "max_bytes": {"type": "integer", "minimum": 1, "maximum": 262144},
+        "max_ids": {"type": "integer", "minimum": 1, "maximum": 1000}
+      }
+    },
+    "identity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identity_scope", "id_grammar", "normalization", "model_key_rule", "seed_binding",
+                   "stability_observations", "max_new_ids_per_upstream_commit", "surface"],
+      "properties": {
+        "identity_scope": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "id_grammar": {"type": "string", "const": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+        "normalization": {"type": "string", "const": "NONE"},
+        "model_key_rule": {"type": "string", "const": "{key_namespace}/{model_id}"},
+        "seed_binding": {"type": "string", "const": "VENDOR_API_SURFACE_ID_EXACT_SAME_VENDOR"},
+        "stability_observations": {"type": "integer", "const": 1},
+        "max_new_ids_per_upstream_commit": {"type": "integer", "minimum": 1, "maximum": 50},
+        "surface": {
+          "type": "object", "additionalProperties": false, "required": ["surface_kind", "surface"],
+          "properties": {
+            "surface_kind": {"type": "string", "const": "vendor_api"},
+            "surface": {"type": "string", "const": "api"}
+          }
+        }
+      }
+    },
+    "extracted_fact_classes": {
+      "type": "array", "minItems": 3, "maxItems": 3, "uniqueItems": true,
+      "items": {"type": "string", "enum": ["model_id", "vendor_identity", "vendor_api_surface_identity"]}
+    },
+    "never_extract": {
+      "type": "array", "uniqueItems": true, "minItems": 1,
+      "items": {"type": "string", "enum": ["capabilities", "benchmark", "context_window", "pricing", "release_date",
+                                             "lifecycle", "open_weights", "family", "ranking", "recommendation", "routing"]}
+    },
+    "license_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["license_id", "repository_spdx", "license_path", "approved_license_blob_shas", "equivalence"],
+      "properties": {
+        "license_id": {"type": "string", "enum": ["MIT", "Apache-2.0"]},
+        "repository_spdx": {"type": "string", "enum": ["MIT", "Apache-2.0"]},
+        "license_path": {"type": "string", "const": "LICENSE"},
+        "approved_license_blob_shas": {"type": "array", "minItems": 1, "uniqueItems": true,
+                                       "items": {"type": "string", "pattern": "^[0-9a-f]{40}$"}},
+        "equivalence": {
+          "type": "object", "additionalProperties": false,
+          "required": ["mode", "copyright_holder", "copyright_line_count", "normalized_text_sha256"],
+          "properties": {
+            "mode": {"type": "string", "const": "COPYRIGHT_LINE_ONLY"},
+            "copyright_holder": {"type": "string", "minLength": 1},
+            "copyright_line_count": {"type": "integer", "minimum": 1, "maximum": 1},
+            "normalized_text_sha256": {"$ref": "common.schema.json#/$defs/contentDigest"}
+          }
+        }
+      }
+    },
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["rights_ref", "classification", "allowed_surface_classes", "automatic_new_model_eligibility"],
+      "properties": {
+        "rights_ref": {"type": "string", "pattern": "^[a-z0-9][a-z0-9.-]*-source-policy-v[0-9]+$"},
+        "classification": {"type": "string", "const": "PUBLIC_PERMISSIVE"},
+        "allowed_surface_classes": {
+          "type": "array", "minItems": 2, "maxItems": 2, "uniqueItems": true,
+          "items": {"type": "string", "enum": ["model-metadata", "model-surface-metadata"]}
+        },
+        "automatic_new_model_eligibility": {"type": "boolean"}
+      }
+    },
+    "baseline": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository_commit", "last_path_commit", "approved_path_blob_sha", "license_blob_sha",
+                   "historical_id_set", "historical_id_set_sha256", "predecessor_paths"],
+      "properties": {
+        "repository_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "last_path_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "approved_path_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "license_blob_sha": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "historical_id_set": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"}},
+        "historical_id_set_sha256": {"$ref": "common.schema.json#/$defs/contentDigest"},
+        "predecessor_paths": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}}
+      }
+    }
+  }
+}

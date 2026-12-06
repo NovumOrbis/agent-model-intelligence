@@ -1,0 +1,165 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "auto_onboard_policy.schema.json",
+  "title": "AUTO-ONBOARD-1 Git-bound migration, activation, exception, continuity and ratification policies",
+  "oneOf": [
+    {"$ref": "#/$defs/catchup"},
+    {"$ref": "#/$defs/activation"},
+    {"$ref": "#/$defs/identityExceptions"},
+    {"$ref": "#/$defs/statePredecessors"},
+    {"$ref": "#/$defs/stateRecovery"},
+    {"$ref": "#/$defs/ratification"}
+  ],
+  "$defs": {
+    "sha40": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "officialId": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+    "catchup": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "policy_id", "status", "decision", "baselines", "entries"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "CATCHUP"},
+        "policy_id": {"type": "string", "const": "ami-catchup-v1"},
+        "status": {"type": "string", "const": "FROZEN"},
+        "decision": {"type": "string", "const": "HD_4=APPROVED_REVIEWED_CATCHUP_PLUS_FUTURE_AUTO"},
+        "baselines": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sha40"}},
+        "entries": {
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["source_policy_id", "official_id"],
+            "properties": {
+              "source_policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+              "official_id": {"$ref": "#/$defs/officialId"}
+            }
+          }
+        }
+      }
+    },
+    "activation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "policy_id", "bootstrap_generation", "genesis_authorized",
+                   "initial_trust_id", "genesis_window_not_before", "genesis_window_not_after",
+                   "state_artifact_retention_days", "state_search_window_days", "state_run_scan_hard_cap"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "ACTIVATION"},
+        "policy_id": {"type": "string", "const": "ami-auto-onboard-activation-v1"},
+        "bootstrap_generation": {"type": "string", "pattern": "^ao1-gen-[0-9]+$"},
+        "genesis_authorized": {"type": "boolean"},
+        "initial_trust_id": {"type": "string", "minLength": 1},
+        "genesis_window_not_before": {"$ref": "common.schema.json#/$defs/dateTime"},
+        "genesis_window_not_after": {"$ref": "common.schema.json#/$defs/dateTime"},
+        "state_artifact_retention_days": {"type": "integer", "const": 90},
+        "state_search_window_days": {"type": "integer", "const": 91},
+        "state_run_scan_hard_cap": {"type": "integer", "const": 400}
+      }
+    },
+    "identityExceptions": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "policy_id", "entries"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "IDENTITY_EXCEPTIONS"},
+        "policy_id": {"type": "string", "const": "ami-identity-exceptions-v1"},
+        "entries": {
+          "type": "array", "uniqueItems": true,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["source_policy_id", "official_id", "action", "reason"],
+            "properties": {
+              "source_policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+              "official_id": {"$ref": "#/$defs/officialId"},
+              "action": {"type": "string", "enum": ["BIND_TO_EXISTING_KEY", "REJECT", "ACCEPT_BURST"]},
+              "target_model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+              "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+            }
+          }
+        }
+      }
+    },
+    "statePredecessors": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "policy_id", "purpose", "predecessors"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "STATE_PREDECESSORS"},
+        "policy_id": {"type": "string", "const": "ami-state-predecessors-v1"},
+        "purpose": {"type": "string", "const": "STATE_MIGRATION_ONLY"},
+        "predecessors": {
+          "type": "array", "maxItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["trust_id", "workflow_path", "workflow_blob_sha", "trusted_objects", "accepted_artifacts"],
+            "properties": {
+              "trust_id": {"type": "string", "minLength": 1},
+              "workflow_path": {"type": "string", "minLength": 1},
+              "workflow_blob_sha": {"$ref": "#/$defs/sha40"},
+              "trusted_objects": {
+                "type": "array", "minItems": 1,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["path", "type", "sha"],
+                  "properties": {
+                    "path": {"type": "string", "minLength": 1},
+                    "type": {"type": "string", "enum": ["tree", "blob"]},
+                    "sha": {"$ref": "#/$defs/sha40"}
+                  }
+                }
+              },
+              "accepted_artifacts": {
+                "type": "array", "minItems": 1, "uniqueItems": true,
+                "items": {"type": "string", "enum": ["ami-dynamic-state", "ami-onboarding-evidence"]}
+              }
+            }
+          }
+        }
+      }
+    },
+    "stateRecovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "policy_id", "authorizations"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "STATE_RECOVERY"},
+        "policy_id": {"type": "string", "const": "ami-state-recovery-v1"},
+        "authorizations": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["authorization_id", "action", "expected_identity_set_digest", "reason"],
+            "properties": {
+              "authorization_id": {"type": "string", "minLength": 1},
+              "action": {"type": "string", "enum": ["REGENESIS_WITH_EXPECTED_DIGEST"]},
+              "expected_identity_set_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+              "reason": {"type": "string", "minLength": 1, "maxLength": 500}
+            }
+          }
+        }
+      }
+    },
+    "ratification": {
+      "type": "object", "additionalProperties": false,
+      "required": ["schema_version", "policy_kind", "ratification_id", "decisions", "authorized_by",
+                   "ratified_at", "policies"],
+      "properties": {
+        "schema_version": {"type": "string", "const": "1.0.0"},
+        "policy_kind": {"type": "string", "const": "RATIFICATION"},
+        "ratification_id": {"type": "string", "const": "ami-auto-onboard-ratification-v1"},
+        "decisions": {"type": "array", "minItems": 1, "items": {"type": "string", "minLength": 1}},
+        "authorized_by": {"type": "string", "minLength": 1},
+        "ratified_at": {"$ref": "common.schema.json#/$defs/date"},
+        "policies": {
+          "type": "array", "minItems": 1,
+          "items": {
+            "type": "object", "additionalProperties": false,
+            "required": ["path", "policy_id", "policy_sha256"],
+            "properties": {
+              "path": {"type": "string", "pattern": "^policy/[a-z0-9/_.-]+\\.json$"},
+              "policy_id": {"type": "string", "minLength": 1},
+              "policy_sha256": {"$ref": "common.schema.json#/$defs/contentDigest"}
+            }
+          }
+        }
+      }
+    }
+  }
+}

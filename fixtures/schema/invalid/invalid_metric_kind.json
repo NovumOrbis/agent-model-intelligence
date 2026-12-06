@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.2.0",
+  "obs_id": "obs-invalid-metric",
+  "subject": {"model_key": "synthetic-labs/reasoner-1", "release": null, "surface_ref": null, "identity_confidence": "HIGH"},
+  "invocation_profile": {"reasoning_config": "unknown", "harness": "unknown", "harness_version": null},
+  "harness_ref": {"harness_id": null, "harness_version": null, "source_label": null},
+  "task_ref": null,
+  "source": "synthetic",
+  "benchmark": {"id": "b", "version": "1", "policy_version": null, "source_label": "synthetic", "harness": null},
+  "metric": {"kind": "model_score", "value": 0.5, "unit": "fraction", "n": 1, "stddev": null, "source_label": "model_score"},
+  "aggregation": {"kind": "single", "window_size": null, "window_unit": null, "population_n": 1},
+  "temporal": {"aggregate_as_of": null, "observed_at": null, "window_start": null, "window_end": null},
+  "as_of": null,
+  "fetched_at": "2026-08-11T00:00:00Z",
+  "attribution": "Synthetic invalid fixture.",
+  "provenance_ref": "prov-invalid-metric"
+}

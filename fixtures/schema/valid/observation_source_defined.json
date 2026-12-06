@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.2.0",
+  "obs_id": "obs-source-defined",
+  "subject": {"model_key": "synthetic-labs/reasoner-1", "release": null, "surface_ref": null, "identity_confidence": "UNKNOWN"},
+  "invocation_profile": {"reasoning_config": "unknown", "harness": "unknown", "harness_version": null},
+  "harness_ref": {"harness_id": null, "harness_version": null, "source_label": null},
+  "task_ref": null,
+  "source": "synthetic-vendor",
+  "benchmark": {"id": "synthetic-vendor-benchmark", "version": "2026-08", "policy_version": null, "source_label": "synthetic-vendor", "harness": null},
+  "metric": {"kind": "source_defined", "value": 3.5, "unit": "vendor-points", "n": null, "stddev": null, "source_label": "vendor_special_metric"},
+  "aggregation": {"kind": "source_defined", "window_size": null, "window_unit": null, "population_n": null},
+  "temporal": {"aggregate_as_of": null, "observed_at": null, "window_start": null, "window_end": null},
+  "as_of": null,
+  "fetched_at": "2026-08-11T00:03:00Z",
+  "attribution": "Synthetic source-defined fixture.",
+  "provenance_ref": "prov-source-defined"
+}

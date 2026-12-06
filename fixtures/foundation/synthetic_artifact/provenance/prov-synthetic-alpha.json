@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.1.0",
+  "provenance_ref": "prov-synthetic-alpha",
+  "source_id": "synthetic-catalog",
+  "source_tier": 2,
+  "endpoint": null,
+  "as_of": "2026-08-11T00:00:00Z",
+  "fetched_at": "2026-08-11T00:00:00Z",
+  "acquisition": "CURATED",
+  "source_identity_seen": "synthetic-labs/reasoner-1",
+  "resolved_to": "synthetic-labs/reasoner-1",
+  "mapping_basis": "exact_id",
+  "attribution": "Synthetic Foundation fixture; no external dataset is asserted.",
+  "rights_ref": "L0"
+}

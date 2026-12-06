@@ -1,0 +1,82 @@
+{
+  "data": [
+    {
+      "id": "synthetic-labs/reasoner-1",
+      "canonical_slug": "synthetic-labs/reasoner-1",
+      "hugging_face_id": "synthetic-labs/reasoner-1",
+      "reasoning": {
+        "mandatory": true,
+        "default_effort": "medium",
+        "supported_efforts": ["low", "medium", "high"],
+        "default_enabled": true,
+        "supports_max_tokens": true
+      },
+      "alias_target": null,
+      "name": "Synthetic Reasoner One",
+      "description": "Synthetic live-shape model.",
+      "created": 1760000000,
+      "expiration_date": null,
+      "knowledge_cutoff": null,
+      "architecture": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"],
+        "modality": "text+image->text",
+        "instruct_type": "chatml",
+        "tokenizer": "synthetic"
+      },
+      "context_length": 128000,
+      "default_parameters": {"temperature": null},
+      "links": {},
+      "per_request_limits": null,
+      "supported_parameters": ["tools", "tool_choice", "structured_outputs", "response_format"],
+      "supported_voices": null,
+      "top_provider": {"context_length": 128000, "is_moderated": false, "max_completion_tokens": 16000},
+      "benchmarks": {},
+      "pricing": {
+        "prompt": "0.00000125",
+        "completion": "0.0000045",
+        "image": "0",
+        "audio": "0",
+        "audio_output": "0",
+        "image_output": "0",
+        "input_audio_cache": "0",
+        "input_cache_read": "0",
+        "input_cache_write": "0",
+        "input_cache_write_1h": "0",
+        "internal_reasoning": "0",
+        "overrides": [],
+        "web_search": "0"
+      }
+    },
+    {
+      "id": "synthetic-labs/unresolved-2",
+      "canonical_slug": "synthetic-labs/unresolved-2",
+      "hugging_face_id": null,
+      "reasoning": {"mandatory": false},
+      "alias_target": {"name": "Unresolved Display Label", "slug": "synthetic-labs/unresolved-2"},
+      "name": "Unresolved Display Label",
+      "description": "Synthetic unresolved live-shape model.",
+      "created": 1760000001,
+      "expiration_date": "2027-01-01T00:00:00Z",
+      "knowledge_cutoff": "2025-01-01",
+      "architecture": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "modality": "text->text",
+        "instruct_type": "chatml",
+        "tokenizer": "synthetic"
+      },
+      "context_length": 64000,
+      "default_parameters": {},
+      "links": {},
+      "per_request_limits": null,
+      "supported_parameters": ["max_tokens"],
+      "supported_voices": null,
+      "top_provider": {"context_length": 64000, "is_moderated": false, "max_completion_tokens": null},
+      "benchmarks": {},
+      "pricing": {"prompt": "0.000002", "completion": "0.000006"}
+    }
+  ],
+  "total_count": 2,
+  "links": {"next": null}
+}

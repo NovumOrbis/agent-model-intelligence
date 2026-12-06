@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.1.0",
+  "id": "C-synthetic-foundation",
+  "claim_type": "availability",
+  "model_key": "synthetic-labs/reasoner-1",
+  "surface": "api",
+  "positions": [{"source": "synthetic-a", "says": "unknown", "as_of": "2026-08-11T00:00:00Z"}, {"source": "synthetic-b", "says": "claimed_available", "as_of": "2026-08-11T00:00:00Z"}],
+  "resolution": "unresolved",
+  "authoritative_source": null,
+  "note": "Synthetic Foundation conflict fixture."
+}

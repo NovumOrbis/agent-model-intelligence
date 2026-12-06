@@ -1,0 +1,629 @@
+{
+  "base": {
+    "main_head": "1cbc2f3a632508ca7daf80f057518bd18bda69a5",
+    "main_tree": "c52de55ffbb9c78478d1965a80367b40185b8bdd"
+  },
+  "candidate_before_evidence_commit": {
+    "sha": "f045b2aa29004de90d12175651ef266a60a2a5ee",
+    "tree": "33359b52750714f82004894ccd2720ea8e85d25e"
+  },
+  "evidence_id": "ami-auto-onboard-1-ao10-validation",
+  "live_drill": {
+    "carry_forward": {
+      "accepted_identity_total": [
+        35,
+        35
+      ],
+      "continuity": "STATE_OK",
+      "previous_state_digest": "sha256:312d94e18d5bfb7f6413959a0194f8131d7923080f8278f53c11c08e501fd9af",
+      "status": "PASS"
+    },
+    "determinism": {
+      "candidate_content_digest": "sha256:c47cc250ad38ed251fd6907c4f062cd188fda175c2e32ef773f70ffcc5cf5284",
+      "continuity": "STATE_BOOTSTRAP",
+      "identity_set_digest": "sha256:2bd503f0690ed831b96255ebedfff492ec121873596fc7b1bb3f2b5eddf2b1e0",
+      "public_bytes_identical": true,
+      "state_digest": "sha256:312d94e18d5bfb7f6413959a0194f8131d7923080f8278f53c11c08e501fd9af",
+      "status": "PASS"
+    },
+    "evidence_id": "ami-auto-onboard-1-ao10-validation",
+    "fetched_at": "2026-09-27T12:00:00Z",
+    "first_v3_delta": {
+      "catchup_published": [
+        "anthropic/claude-fable-5-1",
+        "anthropic/claude-mythos-5-1",
+        "anthropic/claude-opus-5-5",
+        "openai/gpt-6-astra",
+        "openai/gpt-6-luna",
+        "openai/gpt-6-sol"
+      ],
+      "deferred_historical_count": 71,
+      "dynamic_models_with_observations": [],
+      "future_post_baseline_published": [],
+      "observation_count": 22,
+      "record_states": [
+        "DISCOVERED"
+      ],
+      "rights": {
+        "active_grant_count": 21,
+        "blocked_provenance_count": 7,
+        "dynamic_identity_policy": "SOURCE_POLICY_ONLY_WITHHOLD_UNRATIFIED",
+        "dynamic_included_model_count": 6,
+        "excluded_model_count": 5,
+        "excluded_observation_count": 5,
+        "excluded_ratified_provenance_count": 1,
+        "exclusion_granularity": "MODEL",
+        "included_model_count": 27,
+        "included_observation_count": 22,
+        "observation_exclusion_policy": "DROP_WITH_EXCLUDED_MODEL_AND_COUNT",
+        "policy_id": "ami-public-reference-v3-rights",
+        "projection_model_count": 32,
+        "projection_observation_count": 27,
+        "projection_provenance_count": 29,
+        "ratified_grant_count": 22,
+        "seed_included_model_count": 21,
+        "source_policy_provenance_count": 6,
+        "unknown_or_unlisted_provenance": "DENY",
+        "withheld_dynamic_identity_count": 0
+      },
+      "seed_exclusions": [
+        "alibaba/qwen-max-2025-01-25",
+        "deepseek/deepseek-r1-0528",
+        "deepseek/deepseek-v3-0324",
+        "meta/llama-4-maverick-17b-128e-instruct",
+        "openai/o3"
+      ],
+      "seed_included": [
+        "alibaba/qwen2.5-coder-32b-instruct",
+        "alibaba/qwen3-32b",
+        "alibaba/qwq-32b",
+        "anthropic/claude-3-5-haiku-20241022",
+        "anthropic/claude-3-5-sonnet-20241022",
+        "google/gemini-2.0-flash-exp",
+        "google/gemini-2.0-flash-thinking-exp-01-21",
+        "google/gemini-2.0-pro-exp-02-05",
+        "google/gemini-2.5-pro-preview-03-25",
+        "google/gemini-2.5-pro-preview-05-06",
+        "google/gemini-exp-1206",
+        "google/gemma-3-27b-it",
+        "mistral/codestral-2501",
+        "openai/gpt-4.1",
+        "openai/gpt-4.1-mini",
+        "openai/gpt-4.1-nano",
+        "openai/gpt-4.5-preview",
+        "openai/gpt-4o-2024-08-06",
+        "openai/gpt-4o-2024-11-20",
+        "openai/gpt-4o-mini-2024-07-18",
+        "openhands/openhands-lm-32b-v0.1"
+      ],
+      "seed_included_count": 21,
+      "status": "PASS",
+      "unreviewed_historical_published": []
+    },
+    "forced_recovery": {
+      "continuity": "STATE_RECOVERED",
+      "status": "PASS",
+      "witness_digest": "sha256:2bd503f0690ed831b96255ebedfff492ec121873596fc7b1bb3f2b5eddf2b1e0"
+    },
+    "incomplete_recovery": {
+      "cases": {
+        "no_state_no_witness_prior_production": {
+          "continuity": "STATE_RECOVERY_BLOCKED",
+          "exit_code": 3,
+          "outputs": [
+            "exceptions"
+          ],
+          "reason": "NO_STATE_NO_WITNESS:PRIOR_PRODUCTION_EXISTS"
+        },
+        "unreachable_witness_cursor": {
+          "continuity": "STATE_RECOVERY_BLOCKED",
+          "exit_code": 3,
+          "outputs": [
+            "exceptions"
+          ],
+          "reason": "REPLAY_INCOMPLETE:openai-python-sdk=WITNESS_CURSOR_UNREACHABLE"
+        },
+        "witness_digest_not_reproduced": {
+          "continuity": "STATE_RECOVERY_BLOCKED",
+          "exit_code": 3,
+          "outputs": [
+            "exceptions"
+          ],
+          "reason": "WITNESS_DIGEST_NOT_REPRODUCED"
+        }
+      },
+      "status": "PASS"
+    },
+    "leakage_audit": {
+      "forbidden_raw_identifier_count": 0,
+      "note": "Live upstream had no unratified identifiers; the injected-token audit is covered by tests (test_ao4_dynamic_state.PendingConfidentialityTests, test_ao8_public_reference_v3).",
+      "status": "PASS"
+    },
+    "overall": "PASS",
+    "schema_version": "1.0.0",
+    "seed_equivalence": {
+      "seed_records_byte_equivalent": true,
+      "status": "PASS",
+      "v2_included_models": 21,
+      "v2_observations": 22,
+      "v2_reference_version": "2.0.0",
+      "v3_observations": 22,
+      "v3_seed_included_models": 21
+    }
+  },
+  "live_drill_tool": "tools/ao10_validation_drill.py (read-only; local mode; no Actions dispatch; no repository writes)",
+  "recorded_at": "2026-09-27",
+  "round_2_after_audit_fixes": {
+    "candidate": {
+      "sha": "6f8858a8c1948bd8bdcd0c998dab91141d884267",
+      "tree": "fb66a512807f1c0879981902c173ada3415d5beb"
+    },
+    "fix_commits": {
+      "4d36d35": "close AO-11 round-1 findings P2-1, P2-2, P2-3, P3-2, P3-5; disclose P1-1",
+      "6f8858a": "producer trust V3 rebind"
+    },
+    "live_drill": {
+      "carry_forward": {
+        "accepted_identity_total": [
+          35,
+          35
+        ],
+        "continuity": "STATE_OK",
+        "previous_state_digest": "sha256:312d94e18d5bfb7f6413959a0194f8131d7923080f8278f53c11c08e501fd9af",
+        "status": "PASS"
+      },
+      "determinism": {
+        "candidate_content_digest": "sha256:c47cc250ad38ed251fd6907c4f062cd188fda175c2e32ef773f70ffcc5cf5284",
+        "continuity": "STATE_BOOTSTRAP",
+        "identity_set_digest": "sha256:2bd503f0690ed831b96255ebedfff492ec121873596fc7b1bb3f2b5eddf2b1e0",
+        "public_bytes_identical": true,
+        "state_digest": "sha256:312d94e18d5bfb7f6413959a0194f8131d7923080f8278f53c11c08e501fd9af",
+        "status": "PASS"
+      },
+      "evidence_id": "ami-auto-onboard-1-ao10-validation",
+      "fetched_at": "2026-09-27T18:00:00Z",
+      "first_v3_delta": {
+        "catchup_published": [
+          "anthropic/claude-fable-5-1",
+          "anthropic/claude-mythos-5-1",
+          "anthropic/claude-opus-5-5",
+          "openai/gpt-6-astra",
+          "openai/gpt-6-luna",
+          "openai/gpt-6-sol"
+        ],
+        "deferred_historical_count": 71,
+        "dynamic_models_with_observations": [],
+        "future_post_baseline_published": [],
+        "observation_count": 22,
+        "record_states": [
+          "DISCOVERED"
+        ],
+        "rights": {
+          "active_grant_count": 21,
+          "blocked_provenance_count": 7,
+          "dynamic_identity_policy": "SOURCE_POLICY_ONLY_WITHHOLD_UNRATIFIED",
+          "dynamic_included_model_count": 6,
+          "excluded_model_count": 5,
+          "excluded_observation_count": 5,
+          "excluded_ratified_provenance_count": 1,
+          "exclusion_granularity": "MODEL",
+          "included_model_count": 27,
+          "included_observation_count": 22,
+          "observation_exclusion_policy": "DROP_WITH_EXCLUDED_MODEL_AND_COUNT",
+          "policy_id": "ami-public-reference-v3-rights",
+          "projection_model_count": 32,
+          "projection_observation_count": 27,
+          "projection_provenance_count": 29,
+          "ratified_grant_count": 22,
+          "seed_included_model_count": 21,
+          "source_policy_provenance_count": 6,
+          "unknown_or_unlisted_provenance": "DENY",
+          "withheld_dynamic_identity_count": 0
+        },
+        "seed_exclusions": [
+          "alibaba/qwen-max-2025-01-25",
+          "deepseek/deepseek-r1-0528",
+          "deepseek/deepseek-v3-0324",
+          "meta/llama-4-maverick-17b-128e-instruct",
+          "openai/o3"
+        ],
+        "seed_included": [
+          "alibaba/qwen2.5-coder-32b-instruct",
+          "alibaba/qwen3-32b",
+          "alibaba/qwq-32b",
+          "anthropic/claude-3-5-haiku-20241022",
+          "anthropic/claude-3-5-sonnet-20241022",
+          "google/gemini-2.0-flash-exp",
+          "google/gemini-2.0-flash-thinking-exp-01-21",
+          "google/gemini-2.0-pro-exp-02-05",
+          "google/gemini-2.5-pro-preview-03-25",
+          "google/gemini-2.5-pro-preview-05-06",
+          "google/gemini-exp-1206",
+          "google/gemma-3-27b-it",
+          "mistral/codestral-2501",
+          "openai/gpt-4.1",
+          "openai/gpt-4.1-mini",
+          "openai/gpt-4.1-nano",
+          "openai/gpt-4.5-preview",
+          "openai/gpt-4o-2024-08-06",
+          "openai/gpt-4o-2024-11-20",
+          "openai/gpt-4o-mini-2024-07-18",
+          "openhands/openhands-lm-32b-v0.1"
+        ],
+        "seed_included_count": 21,
+        "status": "PASS",
+        "unreviewed_historical_published": []
+      },
+      "forced_recovery": {
+        "continuity": "STATE_RECOVERED",
+        "status": "PASS",
+        "witness_digest": "sha256:2bd503f0690ed831b96255ebedfff492ec121873596fc7b1bb3f2b5eddf2b1e0"
+      },
+      "incomplete_recovery": {
+        "cases": {
+          "no_state_no_witness_prior_production": {
+            "continuity": "STATE_RECOVERY_BLOCKED",
+            "exit_code": 3,
+            "outputs": [
+              "exceptions"
+            ],
+            "reason": "NO_STATE_NO_WITNESS:PRIOR_PRODUCTION_EXISTS"
+          },
+          "unreachable_witness_cursor": {
+            "continuity": "STATE_RECOVERY_BLOCKED",
+            "exit_code": 3,
+            "outputs": [
+              "exceptions"
+            ],
+            "reason": "REPLAY_INCOMPLETE:openai-python-sdk=WITNESS_CURSOR_UNREACHABLE"
+          },
+          "witness_digest_not_reproduced": {
+            "continuity": "STATE_RECOVERY_BLOCKED",
+            "exit_code": 3,
+            "outputs": [
+              "exceptions"
+            ],
+            "reason": "WITNESS_DIGEST_NOT_REPRODUCED"
+          }
+        },
+        "status": "PASS"
+      },
+      "leakage_audit": {
+        "forbidden_raw_identifier_count": 0,
+        "note": "Live upstream had no unratified identifiers; the injected-token audit is covered by tests (test_ao4_dynamic_state.PendingConfidentialityTests, test_ao8_public_reference_v3).",
+        "status": "PASS"
+      },
+      "overall": "PASS",
+      "schema_version": "1.0.0",
+      "seed_equivalence": {
+        "seed_records_byte_equivalent": true,
+        "status": "PASS",
+        "v2_included_models": 21,
+        "v2_observations": 22,
+        "v2_reference_version": "2.0.0",
+        "v3_observations": 22,
+        "v3_seed_included_models": 21
+      }
+    },
+    "remote_ci": {
+      "conclusion": "success",
+      "head_sha": "6f8858a8c1948bd8bdcd0c998dab91141d884267",
+      "run_id": 36308809555,
+      "verification": "VERIFIED",
+      "workflow": "Validate V0 contract"
+    },
+    "unit_tests": {
+      "legacy": 485,
+      "new": 141,
+      "ran": 626,
+      "result": "OK",
+      "verification": "VERIFIED"
+    },
+    "validate_all": {
+      "failed": 0,
+      "fixture_checks_passed": 36,
+      "verification": "VERIFIED"
+    },
+    "validate_migrated": {
+      "migrated_objects_valid": 136,
+      "total": 136,
+      "verification": "VERIFIED"
+    }
+  },
+  "schema_version": "1.0.0",
+  "slices": {
+    "AO-0": {
+      "commits": [
+        "675f3f51b1f21b8eecf9cdd25817e57d44b22953"
+      ],
+      "deleted_files": [],
+      "ending_sha": "675f3f51b1f21b8eecf9cdd25817e57d44b22953",
+      "ending_tree": "7ecb25a71ec68b0fa9dfdb69eaea6fcedfc799c8",
+      "modified_files": [],
+      "new_files": [
+        "docs/auto-onboard/AO0_BASELINE.json",
+        "docs/auto-onboard/AO0_FROZEN_DECISIONS.md"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "1cbc2f3a632508ca7daf80f057518bd18bda69a5",
+      "starting_tree": "c52de55ffbb9c78478d1965a80367b40185b8bdd",
+      "status": "COMPLETE",
+      "tests": "none (evidence only)",
+      "trust_surfaces_changed": "none",
+      "verification": "VERIFIED"
+    },
+    "AO-1": {
+      "commits": [
+        "e92d60b9084e981db08a043321e9132a3d288398"
+      ],
+      "deleted_files": [],
+      "ending_sha": "e92d60b9084e981db08a043321e9132a3d288398",
+      "ending_tree": "1c0a8f6f520f40be69c6295dd5378315c313341b",
+      "modified_files": [],
+      "new_files": [
+        "policy/activation-v1.json",
+        "policy/catchup-v1.json",
+        "policy/identity-exceptions-v1.json",
+        "policy/ratification/source-policy-ratification-v1.json",
+        "policy/sources/anthropic-sdk-python.json",
+        "policy/sources/openai-python-sdk.json",
+        "policy/state-predecessors-v1.json",
+        "policy/state-recovery-v1.json",
+        "schemas/auto_onboard_policy.schema.json",
+        "schemas/source_policy.schema.json",
+        "src/auto_onboard/__init__.py",
+        "src/auto_onboard/guard.py",
+        "src/auto_onboard/policy.py",
+        "tests/test_ao1_source_policy.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "675f3f51b1f21b8eecf9cdd25817e57d44b22953",
+      "starting_tree": "7ecb25a71ec68b0fa9dfdb69eaea6fcedfc799c8",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao1_source_policy.py (21)",
+      "trust_surfaces_changed": "schemas/, src/, policy/ (new trusted tree)",
+      "verification": "VERIFIED"
+    },
+    "AO-2": {
+      "commits": [
+        "a62aafcac03961ecd0d0bbf351ab1c798dad1328"
+      ],
+      "deleted_files": [],
+      "ending_sha": "a62aafcac03961ecd0d0bbf351ab1c798dad1328",
+      "ending_tree": "04ce26316d2cb4d81b73ca9434655859ec91c9ed",
+      "modified_files": [],
+      "new_files": [
+        "scripts/auto_onboard_baseline.py",
+        "src/auto_onboard/discovery.py",
+        "src/auto_onboard/license_evidence.py",
+        "src/auto_onboard/sdk_parser.py",
+        "src/auto_onboard/upstream.py",
+        "tests/ao_fixtures.py",
+        "tests/test_ao2_vendor_sdk_discovery.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "e92d60b9084e981db08a043321e9132a3d288398",
+      "starting_tree": "1c0a8f6f520f40be69c6295dd5378315c313341b",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao2_vendor_sdk_discovery.py (24)",
+      "trust_surfaces_changed": "scripts/, src/",
+      "verification": "VERIFIED"
+    },
+    "AO-3": {
+      "commits": [
+        "74d48ae92fef7ad566d3d895341e8260af06a87a"
+      ],
+      "deleted_files": [],
+      "ending_sha": "74d48ae92fef7ad566d3d895341e8260af06a87a",
+      "ending_tree": "ee1970ffa611f11afff97d61a9f4d561c519f238",
+      "modified_files": [],
+      "new_files": [
+        "src/auto_onboard/identity.py",
+        "tests/test_ao3_identity_engine.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "a62aafcac03961ecd0d0bbf351ab1c798dad1328",
+      "starting_tree": "04ce26316d2cb4d81b73ca9434655859ec91c9ed",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao3_identity_engine.py (15)",
+      "trust_surfaces_changed": "src/",
+      "verification": "VERIFIED"
+    },
+    "AO-4": {
+      "commits": [
+        "5ab6a5b7a6c0bc2f20c2057d03cf0a4ccf1db1a6"
+      ],
+      "deleted_files": [],
+      "ending_sha": "5ab6a5b7a6c0bc2f20c2057d03cf0a4ccf1db1a6",
+      "ending_tree": "036ef57a4227fe872c1ee590acd149239c6c4fbc",
+      "modified_files": [
+        "tests/ao_fixtures.py"
+      ],
+      "new_files": [
+        "schemas/dynamic_state.schema.json",
+        "schemas/onboarding_evidence.schema.json",
+        "src/auto_onboard/continuity.py",
+        "src/auto_onboard/evidence.py",
+        "src/auto_onboard/github_state.py",
+        "src/auto_onboard/onboard.py",
+        "src/auto_onboard/state.py",
+        "tests/test_ao4_dynamic_state.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "74d48ae92fef7ad566d3d895341e8260af06a87a",
+      "starting_tree": "ee1970ffa611f11afff97d61a9f4d561c519f238",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao4_dynamic_state.py (21)",
+      "trust_surfaces_changed": "schemas/, src/",
+      "verification": "VERIFIED"
+    },
+    "AO-5": {
+      "commits": [
+        "8076eda3023b61e7ecad0764891d2c2c612aad50"
+      ],
+      "deleted_files": [],
+      "ending_sha": "8076eda3023b61e7ecad0764891d2c2c612aad50",
+      "ending_tree": "cd5f06eca8118054437e89b79184351a2a2302a8",
+      "modified_files": [],
+      "new_files": [
+        "schemas/model_record_v1_3.schema.json",
+        "src/auto_onboard/materialize.py",
+        "tests/test_ao5_model_record_v13.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "5ab6a5b7a6c0bc2f20c2057d03cf0a4ccf1db1a6",
+      "starting_tree": "036ef57a4227fe872c1ee590acd149239c6c4fbc",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao5_model_record_v13.py (8)",
+      "trust_surfaces_changed": "schemas/, src/",
+      "verification": "VERIFIED"
+    },
+    "AO-6": {
+      "commits": [
+        "66f447db36e3cdcda4c6ec832f1e1451605bf7c3"
+      ],
+      "deleted_files": [],
+      "ending_sha": "66f447db36e3cdcda4c6ec832f1e1451605bf7c3",
+      "ending_tree": "ae21e8d980b4c7df5a1d15078a04483ebe055542",
+      "modified_files": [],
+      "new_files": [
+        "src/auto_onboard/rights.py",
+        "tests/test_ao6_source_rights.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "8076eda3023b61e7ecad0764891d2c2c612aad50",
+      "starting_tree": "cd5f06eca8118054437e89b79184351a2a2302a8",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao6_source_rights.py (7)",
+      "trust_surfaces_changed": "src/",
+      "verification": "VERIFIED"
+    },
+    "AO-7": {
+      "commits": [
+        "5c302b56cc97dc2ccb4941a945625cb46bc18bf9"
+      ],
+      "deleted_files": [],
+      "ending_sha": "5c302b56cc97dc2ccb4941a945625cb46bc18bf9",
+      "ending_tree": "7d102e21228ea0edb44116cb9c3225e0adf7790c",
+      "modified_files": [],
+      "new_files": [
+        "src/auto_onboard/aider_attach.py",
+        "tests/test_ao7_aider_attachment.py"
+      ],
+      "scope_deviations": "none",
+      "starting_sha": "66f447db36e3cdcda4c6ec832f1e1451605bf7c3",
+      "starting_tree": "ae21e8d980b4c7df5a1d15078a04483ebe055542",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao7_aider_attachment.py (8)",
+      "trust_surfaces_changed": "src/",
+      "verification": "VERIFIED"
+    },
+    "AO-8": {
+      "commits": [
+        "1928eee5d2acf59578efe0883b719290104d0e3d",
+        "e6fb0cce431fa1615ad2c485bab180d5539d3644"
+      ],
+      "deleted_files": [],
+      "ending_sha": "e6fb0cce431fa1615ad2c485bab180d5539d3644",
+      "ending_tree": "26df740922e0b99fba59f0d03475615c5d272370",
+      "modified_files": [
+        "tests/test_producer_trust_invariance.py",
+        "tests/test_publicization_readiness_status.py"
+      ],
+      "new_files": [
+        ".github/workflows/public-reference-v3-exceptions.yml",
+        ".github/workflows/public-reference-v3.yml",
+        "public/public-reference-v3-policy.json",
+        "schemas/models_reference_v3.schema.json",
+        "schemas/onboarding_exceptions.schema.json",
+        "scripts/build_public_reference_v3.py",
+        "scripts/upsert_exception_issues.py",
+        "src/auto_onboard/exceptions.py",
+        "src/auto_onboard/producer.py",
+        "src/public_reference_v3.py",
+        "src/reference_export_v3.py",
+        "tests/test_ao8_public_reference_v3.py",
+        "tests/test_ao8_workflows_and_alerts.py"
+      ],
+      "scope_deviations": "V3 producer implemented as a new workflow (public-reference-v3.yml) instead of editing daily-source-refresh.yml, so V2 stays byte-identical; two legacy tests transformed only to scope V2 trust/workflow-set checks to frozen V2 history.",
+      "starting_sha": "5c302b56cc97dc2ccb4941a945625cb46bc18bf9",
+      "starting_tree": "7d102e21228ea0edb44116cb9c3225e0adf7790c",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao8_public_reference_v3.py (9), tests/test_ao8_workflows_and_alerts.py (10); 2 legacy tests transformed",
+      "trust_surfaces_changed": "schemas/, src/, scripts/, public/, new workflow blob",
+      "verification": "VERIFIED"
+    },
+    "AO-9": {
+      "commits": [
+        "67bcb2bba8b5551e1660f93629f0108d916556c0",
+        "f045b2aa29004de90d12175651ef266a60a2a5ee"
+      ],
+      "deleted_files": [],
+      "ending_sha": "f045b2aa29004de90d12175651ef266a60a2a5ee",
+      "ending_tree": "33359b52750714f82004894ccd2720ea8e85d25e",
+      "modified_files": [
+        "src/public_reference_v3.py",
+        "src/reference_export_v3.py"
+      ],
+      "new_files": [
+        "reference/producer-trust-v3.json",
+        "reference/v3/README.md",
+        "reference/v3/action.yml",
+        "reference/v3/discover.js",
+        "reference/v3/validate_reference.py",
+        "tests/test_ao9_producer_trust_v3.py"
+      ],
+      "scope_deviations": "V3 consumer added at reference/v3/ so the frozen V2 consumer in reference/ stays byte-identical.",
+      "starting_sha": "e6fb0cce431fa1615ad2c485bab180d5539d3644",
+      "starting_tree": "26df740922e0b99fba59f0d03475615c5d272370",
+      "status": "COMPLETE",
+      "tests": "tests/test_ao9_producer_trust_v3.py (10)",
+      "trust_surfaces_changed": "src/ (consumer-constant move); reference/producer-trust-v3.json (manifest, not a trusted object)",
+      "verification": "VERIFIED"
+    }
+  },
+  "test_results": {
+    "changed_legacy_tests": [
+      {
+        "justification": "V2 producer-trust generation is frozen history; its pinned objects are now verified against the frozen baseline commit 1cbc2f3 (the v2.2 producer state) instead of the moving HEAD. V3 invariance against HEAD is asserted in tests/test_ao9_producer_trust_v3.py.",
+        "test": "tests/test_producer_trust_invariance.py::test_trusted_objects_match_head"
+      },
+      {
+        "justification": "The exact formal workflow list admits exactly the two reviewed V3 workflows; every temporary-workflow prohibition is unchanged.",
+        "test": "tests/test_publicization_readiness_status.py::test_final_tree_has_only_formal_workflows_and_final_license_files"
+      }
+    ],
+    "remote_ci": {
+      "conclusion": "success",
+      "head_sha": "f045b2aa29004de90d12175651ef266a60a2a5ee",
+      "run_id": 36285682752,
+      "verification": "VERIFIED",
+      "workflow": "Validate V0 contract"
+    },
+    "unit_tests": {
+      "command": "python -m unittest discover -s tests",
+      "legacy": 485,
+      "new": 133,
+      "ran": 618,
+      "result": "OK",
+      "verification": "VERIFIED"
+    },
+    "validate_all": {
+      "failed": 0,
+      "fixture_checks_passed": 36,
+      "verification": "VERIFIED"
+    },
+    "validate_migrated": {
+      "migrated_objects_valid": 136,
+      "prohibited_semantic_failures": 0,
+      "schema_failures": 0,
+      "total": 136,
+      "verification": "VERIFIED"
+    }
+  },
+  "verification_labels": {
+    "INFERRED": "GitHub runtime behaviours not exercisable before merge: scheduled production on main, workflow_run alert trigger, artifact API digest field presence",
+    "NOT_VERIFIED": "a real production run on main (merge not authorized); issue creation against the real repository (alerts workflow only activates on the default branch)",
+    "VERIFIED": "executed and observed in this session"
+  }
+}

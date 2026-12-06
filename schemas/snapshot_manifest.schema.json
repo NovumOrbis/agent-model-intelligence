@@ -1,0 +1,109 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "snapshot_manifest.schema.json",
+  "title": "Immutable snapshot manifest",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "snapshot_id",
+    "content_digest",
+    "commit_sha",
+    "schema_version",
+    "mapping_version",
+    "generated_at",
+    "sources",
+    "counts",
+    "prev_snapshot_id"
+  ],
+  "properties": {
+    "snapshot_id": {"type": "string", "minLength": 1},
+    "content_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+    "commit_sha": {"type": ["string", "null"], "minLength": 1},
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "mapping_version": {"type": "string", "minLength": 1},
+    "generated_at": {"$ref": "common.schema.json#/$defs/dateTime"},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "as_of", "status", "attribution", "rights_ref"],
+        "properties": {
+          "source_id": {"type": "string", "minLength": 1},
+          "as_of": {"type": ["string", "null"], "minLength": 1, "format": "date-time"},
+          "status": {"type": "string", "enum": ["ok", "partial", "failed", "stale_carried"]},
+          "attribution": {"type": "string", "minLength": 1},
+          "rights_ref": {"type": "string", "minLength": 1},
+          "adapter_version": {"type": "string", "minLength": 1},
+          "payload_digest": {"anyOf": [{"$ref": "common.schema.json#/$defs/contentDigest"}, {"type": "null"}]},
+          "record_count": {"type": "integer", "minimum": 0},
+          "pending_count": {"type": "integer", "minimum": 0}
+        }
+      }
+    },
+    "counts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["models", "supported", "surfaces", "observations", "conflicts", "unresolved"],
+      "properties": {
+        "models": {"type": "integer", "minimum": 0},
+        "supported": {"type": "integer", "minimum": 0},
+        "surfaces": {"type": "integer", "minimum": 0},
+        "observations": {"type": "integer", "minimum": 0},
+        "conflicts": {"type": "integer", "minimum": 0},
+        "unresolved": {"type": "integer", "minimum": 0},
+        "pending": {"type": "integer", "minimum": 0}
+      }
+    },
+    "prev_snapshot_id": {"type": ["string", "null"], "minLength": 1},
+    "snapshot_integrity_version": {"type": "string", "minLength": 1},
+    "snapshot_digest": {"$ref": "common.schema.json#/$defs/contentDigest"}
+  },
+  "allOf": [
+    {
+      "oneOf": [
+        {
+          "required": ["snapshot_integrity_version", "snapshot_digest"],
+          "properties": {"snapshot_integrity_version": {"const": "1"}}
+        },
+        {
+          "not": {
+            "anyOf": [
+              {"required": ["snapshot_integrity_version"]},
+              {"required": ["snapshot_digest"]}
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "if": {
+        "properties": {"schema_version": {"const": "1.1.0"}},
+        "required": ["schema_version"]
+      },
+      "then": {
+        "properties": {
+          "sources": {"items": {"properties": {"as_of": {"$ref": "common.schema.json#/$defs/dateTime"}}}}
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {"schema_version": {"const": "1.2.0"}},
+        "required": ["schema_version"]
+      },
+      "then": {
+        "properties": {
+          "sources": {
+            "items": {
+              "required": ["source_id", "as_of", "status", "attribution", "rights_ref", "adapter_version", "payload_digest", "record_count", "pending_count"]
+            }
+          },
+          "counts": {
+            "required": ["models", "supported", "surfaces", "observations", "conflicts", "unresolved", "pending"]
+          }
+        }
+      }
+    }
+  ]
+}

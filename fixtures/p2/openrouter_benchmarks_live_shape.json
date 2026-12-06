@@ -1,0 +1,60 @@
+{
+  "data": [
+    {
+      "source": "artificial-analysis",
+      "model_permaslug": "synthetic-labs/reasoner-1",
+      "display_name": "Synthetic Reasoner One",
+      "intelligence_index": 71.2,
+      "coding_index": 65.8,
+      "agentic_index": 60.1
+    },
+    {
+      "source": "design-arena",
+      "model_permaslug": "synthetic-labs/reasoner-1",
+      "display_name": "Synthetic Reasoner One",
+      "arena": "models",
+      "category": "website",
+      "elo": 1050,
+      "win_rate": 72.5,
+      "avg_generation_time_ms": 820,
+      "tournament_stats": {
+        "first_place": 10,
+        "second_place": 8,
+        "third_place": 4,
+        "fourth_place": 2,
+        "total": 24
+      }
+    },
+    {
+      "source": "openrouter",
+      "model_permaslug": "synthetic-labs/reasoner-1",
+      "display_name": "Synthetic Reasoner One",
+      "benchmark_type": "gpqa_diamond",
+      "accuracy": 0.72,
+      "accuracy_stddev": 0.03,
+      "avg_cost_per_task": 0.002,
+      "total_tasks": 300,
+      "last_run_timestamp": "2026-08-10T12:00:00Z"
+    },
+    {
+      "source": "openrouter",
+      "model_permaslug": "synthetic-labs/not-known",
+      "display_name": "Unknown Synthetic Label",
+      "benchmark_type": "gpqa_diamond",
+      "accuracy": 0.51,
+      "accuracy_stddev": null,
+      "avg_cost_per_task": null,
+      "total_tasks": 100,
+      "last_run_timestamp": "2026-08-10T12:00:00Z"
+    }
+  ],
+  "meta": {
+    "as_of": "2026-08-10T12:00:00Z",
+    "citation": null,
+    "model_count": 2,
+    "source": null,
+    "source_url": null,
+    "task_type": null,
+    "version": "v1"
+  }
+}

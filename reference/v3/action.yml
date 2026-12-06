@@ -1,0 +1,112 @@
+name: AMI Public Reference V3
+description: Download and validate the latest AMI Public Reference V3 artifact from a trusted producer state.
+
+inputs:
+  token:
+    description: GitHub token with read access to AMI Actions runs, artifacts, commits, and trees.
+    required: true
+
+outputs:
+  reference-path:
+    description: Absolute path to the validated models-reference.json file.
+    value: ${{ steps.validate.outputs.reference-path }}
+  run-id:
+    description: ID of the selected successful AMI Public Reference V3 production run.
+    value: ${{ steps.discover.outputs.run-id }}
+  run-head-sha:
+    description: Head SHA of the selected trusted AMI Public Reference V3 production run.
+    value: ${{ steps.discover.outputs.run-head-sha }}
+  artifact-id:
+    description: ID of the selected ami-v0-public-reference-v3 artifact.
+    value: ${{ steps.discover.outputs.artifact-id }}
+  producer-trust-id:
+    description: Immutable producer trust-manifest identifier used to authorize the selected run.
+    value: ${{ steps.discover.outputs.producer-trust-id }}
+  producer-trust-profile:
+    description: Producer workflow profile that authorized the selected run.
+    value: ${{ steps.discover.outputs.producer-trust-profile }}
+  reference-version:
+    description: Validated AMI public reference contract version.
+    value: ${{ steps.validate.outputs.reference-version }}
+  candidate-content-digest:
+    description: Validated digest of the public projected candidate.
+    value: ${{ steps.validate.outputs.candidate-content-digest }}
+  generated-at:
+    description: Validated reference generation timestamp.
+    value: ${{ steps.validate.outputs.generated-at }}
+  rights-policy-id:
+    description: Validated explicit rights-exclusion policy identifier.
+    value: ${{ steps.validate.outputs.rights-policy-id }}
+  rights-excluded-model-count:
+    description: Count of seed models explicitly excluded by the V3 rights policy.
+    value: ${{ steps.validate.outputs.rights-excluded-model-count }}
+  rights-excluded-observation-count:
+    description: Count of observations excluded with non-public models.
+    value: ${{ steps.validate.outputs.rights-excluded-observation-count }}
+  rights-dynamic-included-model-count:
+    description: Count of auto-onboarded (ModelRecord 1.3.0) public models.
+    value: ${{ steps.validate.outputs.rights-dynamic-included-model-count }}
+  rights-withheld-dynamic-identity-count:
+    description: Count of auto-discovered identities withheld for rights (keys never disclosed).
+    value: ${{ steps.validate.outputs.rights-withheld-dynamic-identity-count }}
+
+runs:
+  using: composite
+  steps:
+    - name: Require AMI token
+      shell: bash
+      env:
+        AMI_TOKEN: ${{ inputs.token }}
+      run: |
+        if [[ -z "$AMI_TOKEN" ]]; then
+          echo "::error::The token input is required." >&2
+          exit 1
+        fi
+
+    - name: Discover latest trusted AMI Public Reference V3
+      id: discover
+      uses: actions/github-script@f28e40c7f34bde8b3046d885e986cb6290c5673b # v7
+      env:
+        AMI_ACTION_PATH: ${{ github.action_path }}
+      with:
+        github-token: ${{ inputs.token }}
+        script: |
+          const { discover } = require(`${process.env.AMI_ACTION_PATH}/discover.js`);
+          const selected = await discover({
+            github,
+            owner: "NovumOrbis",
+            repo: "agent-model-intelligence",
+          });
+          for (const [name, value] of Object.entries(selected)) {
+            core.setOutput(name, value);
+          }
+
+    - name: Prepare AMI reference directory
+      id: prepare
+      shell: bash
+      run: |
+        reference_dir="$RUNNER_TEMP/ami-reference-v3"
+        rm -rf -- "$reference_dir"
+        mkdir -p -- "$reference_dir"
+        printf 'reference-dir=%s\n' "$reference_dir" >> "$GITHUB_OUTPUT"
+
+    - name: Download selected AMI Public Reference V3 artifact
+      id: download
+      uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+      with:
+        artifact-ids: ${{ steps.discover.outputs.artifact-id }}
+        github-token: ${{ inputs.token }}
+        repository: NovumOrbis/agent-model-intelligence
+        run-id: ${{ steps.discover.outputs.run-id }}
+        path: ${{ steps.prepare.outputs.reference-dir }}
+
+    - name: Validate and expose Public Reference V3
+      id: validate
+      shell: bash
+      env:
+        AMI_ARTIFACT_DIR: ${{ steps.prepare.outputs.reference-dir }}
+        PYTHONPATH: ${{ github.action_path }}/../..
+      run: |
+        python3 "$GITHUB_ACTION_PATH/validate_reference.py" \
+          --artifact-dir "$AMI_ARTIFACT_DIR" \
+          --output-file "$GITHUB_OUTPUT"

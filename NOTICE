@@ -1,0 +1,40 @@
+Agent Model Intelligence — licensing and third-party notice
+
+Copyright 2026 NovumOrbis and contributors.
+
+Except for material expressly covered by LICENSE-CONTENT, third-party material identified in this notice, and material carrying a more specific notice, project-owned software source code, tests, workflow logic, and JSON Schemas in this repository are licensed under the Apache License, Version 2.0. LICENSE holds the unmodified licence text; this paragraph is its scope statement.
+
+Project-owned editorial documentation, explanatory prose, semantic mappings, and curated project-authored metadata are licensed under Creative Commons Attribution 4.0 International (CC BY 4.0), subject to the scope statement in LICENSE-CONTENT.
+
+These repository licenses do not grant rights in third-party benchmark outputs, upstream-derived source payloads, vendor material, trademarks, or other external material that NovumOrbis and contributors do not have authority to license. Such material remains subject to the applicable upstream terms and to the explicit provenance/rights records in this repository. Where a provenance record or publication policy denies or withholds redistribution, that restriction controls over the project-owned content grant.
+
+Repository fixtures that use clearly synthetic identities such as `Fixture Labs`, `Fixture Reasoning Model`, or `example.invalid` are project-authored contract fixtures. Their manifests may pin an upstream source schema, commit, endpoint, or upstream license for traceability of the adapter contract; that metadata does not turn the synthetic fixture values into a grant of rights over upstream data. Any fixture or artifact explicitly identified as upstream-derived remains subject to its upstream rights instead of the repository-level project grant.
+
+Two fixtures follow upstream files.
+
+`fixtures/swe-bench/leaderboards.json` is a synthetic contract fixture. Its six rows are project-authored values. It follows the structure of `data/leaderboards.json` in SWE-bench/swe-bench.github.io at commit f42505b21a0eb31a9cc1204caafcbe0da6c1a259 (https://github.com/SWE-bench/swe-bench.github.io/blob/f42505b21a0eb31a9cc1204caafcbe0da6c1a259/data/leaderboards.json), which that repository licenses under Creative Commons Attribution-NonCommercial 4.0 International (https://github.com/SWE-bench/swe-bench.github.io/blob/f42505b21a0eb31a9cc1204caafcbe0da6c1a259/LICENSE; licence text at https://creativecommons.org/licenses/by-nc/4.0/legalcode). What it keeps from that file is the field names, generic enumeration values and one status string that the adapter matches: `false (See README.md for info on how to get your results verified)`. The fixture's manifest still says `fixture_subset: true`; that field dates from an earlier version, kept in a private repository and not part of this one, which was a reduced copy of upstream rows. The current file is not a subset of upstream rows.
+
+`fixtures/aider-polyglot/polyglot_leaderboard.yml` is a modified copy of `aider/website/_data/polyglot_leaderboard.yml` from Aider-AI/aider at commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c (https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/aider/website/_data/polyglot_leaderboard.yml), licensed under the Apache License 2.0 (https://github.com/Aider-AI/aider/blob/5dc9490bb35f9729ef2c95d00a19ccd30c26339c/LICENSE.txt). This project reduced it to two rows, and the file carries a notice saying so. The 13 Aider observations in `data/foundation` derive from the same file: they are normalised into this project's Observation records, each with a provenance record pointing at that commit, and are therefore also a modified form of Aider's data.
+
+The published data under `data/` is deliberately limited to the reviewed public-rights subset described in `data/README.md`. Its exclusions and rights metadata are part of the publication boundary and must not be bypassed by treating the repository-level licenses as a grant for excluded third-party material.
+
+Third-party sources used in the published data
+
+- Aider (https://github.com/Aider-AI/aider), Apache License 2.0. Benchmark results and model labels from `aider/website/_data/polyglot_leaderboard.yml` at commit 5dc9490bb35f9729ef2c95d00a19ccd30c26339c, retrieved 2026-11-15 (and a two-row adapter test subset in `fixtures/aider-polyglot/polyglot_leaderboard.yml`). The values are Aider's published results; AMI did not produce them.
+- OpenAI Python SDK (https://github.com/openai/openai-python), Apache License 2.0, commit be928151372e4b62adb4a1571cda52ad759b38be: model identifiers.
+- QwQ (https://github.com/QwenLM/QwQ), Apache License 2.0, commit 620a5eadc89ff464d339367dd9c9973a93215c81: model identifier.
+- Google Gemini cookbook (https://github.com/google-gemini/cookbook), Apache License 2.0, commit 7dfae6b39b2d631faa23138dcf833fea3551692b: model identifier.
+- Hugging Face model cards: OpenHands/openhands-lm-32b-v0.1 (MIT), Qwen/Qwen2.5-Coder-32B-Instruct (Apache License 2.0), Qwen/Qwen3-32B (Apache License 2.0): model identifiers (reviewed on 2026-09-08 against live model-card URLs without a pinned revision hash; upstream page edits cannot be byte-verified from those URLs alone). Supplementary evidence added in December 2026, with pinned revisions of the three model cards, is in docs/RIGHTS-EVIDENCE-SUPPLEMENT-2026-12.md; it is not a record of what the original review read.
+
+Third-party identifiers in the source policies
+
+The identifier-discovery policies under `policy/sources/` each carry a baseline list of model identifier strings read from a vendor SDK at a pinned commit, used to tell new identifiers from known ones. The same lists (and historical seed/catch-up key inventories) appear in the baseline and audit records under `docs/auto-onboard/`. No other fact about those models is included.
+
+- OpenAI Python SDK (https://github.com/openai/openai-python), Apache License 2.0. The baseline file at commit 43443d14c5ab8b9bc9d7aaf31263351f071afca2 holds 88 identifiers; the list kept here is the historical union of 95, which adds identifiers from earlier versions of the approved path and its declared predecessor path (docs/auto-onboard/AO0_FROZEN_DECISIONS.md).
+- Anthropic Python SDK (https://github.com/anthropics/anthropic-sdk-python), MIT License at commit 4421d56a4dd23550c7097c9b7ab5668bd11e09c4. The baseline file at that commit holds 18 identifiers; the list kept here is the historical union of 40, built the same way. That repository later changed its licence to Apache License 2.0; the project did not re-review the change, and for that reason publishes no model record for an Anthropic model.
+
+Each published Provenance record also cites the vendor documentation page the fact was first curated from. That citation is attribution, not a claim of a redistribution grant from the vendor, and an open-source licence on AMI's own adapter or schema code never implies permission to redistribute upstream datasets that are restricted by their terms (such as Artificial Analysis or the SWE-bench leaderboard) or that this project's rights review did not clear (ReviewBench leaderboard data). None of these is published in `data/`.
+
+Historical evidence documents may describe prior private-review gates and may contain project-development metadata. They are evidence of the project's engineering release checks, not legal advice or additional license grants.
+
+No license in this repository grants rights to use third-party trade names or trademarks beyond applicable law and the terms of the relevant upstream rights holder.

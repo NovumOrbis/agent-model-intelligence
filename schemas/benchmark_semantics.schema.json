@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "benchmark_semantics.schema.json",
+  "title": "BenchmarkSemantics",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "benchmark_id",
+    "metric_kind",
+    "population",
+    "comparability",
+    "harness_sensitivity",
+    "does_measure",
+    "does_not_measure"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "benchmark_id": {"type": "string", "minLength": 1},
+    "metric_kind": {"$ref": "common.schema.json#/$defs/metricKind"},
+    "population": {"type": "string", "minLength": 1},
+    "comparability": {"type": "string", "minLength": 1},
+    "harness_sensitivity": {
+      "type": "string",
+      "minLength": 1,
+      "x-v0-enum": ["none", "low", "medium", "high", "scaffold_sensitive"]
+    },
+    "does_measure": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "common.schema.json#/$defs/capability"}
+    },
+    "does_not_measure": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {"$ref": "common.schema.json#/$defs/capability"}
+    }
+  }
+}

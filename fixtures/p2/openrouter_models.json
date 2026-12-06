@@ -1,0 +1,47 @@
+{
+  "data": [
+    {
+      "architecture": {
+        "input_modalities": ["text", "image"],
+        "modality": "text+image->text",
+        "output_modalities": ["text"],
+        "instruct_type": "chatml",
+        "tokenizer": "synthetic"
+      },
+      "canonical_slug": "synthetic-labs/reasoner-1",
+      "context_length": 128000,
+      "id": "synthetic-labs/reasoner-1",
+      "name": "Synthetic Reasoner One",
+      "pricing": {
+        "prompt": "0.00000125",
+        "completion": "0.0000045",
+        "image": "0",
+        "request": "0"
+      },
+      "supported_parameters": ["tools", "structured_outputs", "max_tokens"],
+      "top_provider": {
+        "context_length": 128000,
+        "is_moderated": false,
+        "max_completion_tokens": 16000
+      }
+    },
+    {
+      "architecture": {
+        "input_modalities": ["text"],
+        "modality": "text->text",
+        "output_modalities": ["text"],
+        "instruct_type": "chatml",
+        "tokenizer": "synthetic"
+      },
+      "canonical_slug": "synthetic-labs/unresolved-2",
+      "context_length": 64000,
+      "id": "synthetic-labs/unresolved-2",
+      "name": "Unresolved Display Label",
+      "pricing": {
+        "prompt": "0.000002",
+        "completion": "0.000006"
+      },
+      "supported_parameters": ["max_tokens"]
+    }
+  ]
+}

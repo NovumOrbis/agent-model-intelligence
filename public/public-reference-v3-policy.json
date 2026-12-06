@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "policy_id": "ami-public-reference-v3-rights",
+  "reference_version": "3.0.0",
+  "mode": "FAIL_CLOSED",
+  "unknown_or_unlisted_provenance": "DENY",
+  "exclusion_granularity": "MODEL",
+  "observation_exclusion_policy": "DROP_WITH_EXCLUDED_MODEL_AND_COUNT",
+  "dynamic_identity_policy": "SOURCE_POLICY_ONLY_WITHHOLD_UNRATIFIED",
+  "runtime_counts": "COMPUTED_FROM_VALIDATED_STATE",
+  "seed_scope": {
+    "model_registry_root": "data/public-registry",
+    "canonical_provenance_root": "data/public-registry/provenance",
+    "projection_manifest": "data/public-registry/public-rights-projection.json",
+    "ratification_dossier": "data/public-registry/public-rights-ratification.json",
+    "excluded_models": []
+  }
+}

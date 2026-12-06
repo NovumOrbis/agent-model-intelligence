@@ -1,0 +1,17 @@
+{
+  "source_id": "swe-bench-leaderboard",
+  "source_contract_version": "off03-swe-bench-contract-1.0.0",
+  "adapter_version": "off03-swe-bench-adapter-1.0.0",
+  "upstream_repository": "SWE-bench/swe-bench.github.io",
+  "upstream_default_branch": "master",
+  "upstream_commit": "f42505b21a0eb31a9cc1204caafcbe0da6c1a259",
+  "upstream_path": "data/leaderboards.json",
+  "upstream_blob_sha": "24f5c9370d10a9de8ad70d3adcf1f6fc83d303a8",
+  "source_sha256": "sha256:fa4b61d3167dfe99e1a834e007a38372c5bac07b7627f8e2c3904fb48cd4a006",
+  "upstream_license": "Attribution-NonCommercial 4.0 International",
+  "fixture_file": "leaderboards.json",
+  "fixture_sha256": "sha256:d86c10d98118684b9a857de82271912a3c7155ae1266dc50b2650b68d066f730",
+  "fixture_subset": true,
+  "fixture_leaderboard_count": 6,
+  "fixture_row_count": 6
+}

@@ -1,0 +1,132 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dynamic_state.schema.json",
+  "title": "AUTO-ONBOARD-1 dynamic canonical state (memory, never authority)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "state_kind", "bootstrap_generation", "continuity", "producer", "inputs", "sources",
+               "identities", "pending_discoveries", "suspended_identities", "accounting", "identity_set_digest", "state_digest"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "state_kind": {"type": "string", "const": "ami-dynamic-canonical-state"},
+    "bootstrap_generation": {"type": "string", "pattern": "^ao1-gen-[0-9]+$"},
+    "continuity": {"type": "string", "enum": ["STATE_OK", "STATE_BOOTSTRAP", "STATE_RECOVERED"]},
+    "producer": {"$ref": "#/$defs/producer"},
+    "inputs": {
+      "type": "object", "additionalProperties": false, "required": ["previous_state", "witness", "policy_digests"],
+      "properties": {
+        "previous_state": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/artifactRef"}]},
+        "witness": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/artifactRef"}]},
+        "policy_digests": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/contentDigest"}}
+      }
+    },
+    "sources": {"type": "object", "additionalProperties": {"$ref": "#/$defs/sourceCursor"}},
+    "identities": {"type": "array", "items": {"$ref": "#/$defs/clearedIdentity"}},
+    "pending_discoveries": {"type": "array", "items": {"$ref": "#/$defs/pendingDiscovery"}},
+    "suspended_identities": {"type": "array", "items": {"$ref": "#/$defs/suspendedIdentity"}},
+    "accounting": {
+      "type": "object", "additionalProperties": false,
+      "required": ["cleared_identity_count", "pending_discovery_count", "suspended_identity_count", "accepted_identity_total"],
+      "properties": {
+        "cleared_identity_count": {"type": "integer", "minimum": 0},
+        "pending_discovery_count": {"type": "integer", "minimum": 0},
+        "suspended_identity_count": {"type": "integer", "minimum": 0},
+        "accepted_identity_total": {"type": "integer", "minimum": 0}
+      }
+    },
+    "identity_set_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+    "state_digest": {"$ref": "common.schema.json#/$defs/contentDigest"}
+  },
+  "$defs": {
+    "sha40": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+    "producer": {
+      "type": "object", "additionalProperties": false,
+      "required": ["repository", "run_id", "run_attempt", "event", "head_sha", "trust_id", "workflow_blob_sha"],
+      "properties": {
+        "repository": {"type": "string", "minLength": 1},
+        "run_id": {"type": "integer", "minimum": 0},
+        "run_attempt": {"type": "integer", "minimum": 0},
+        "event": {"type": "string", "minLength": 1},
+        "head_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|local)$"},
+        "trust_id": {"type": "string", "minLength": 1},
+        "workflow_blob_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|local)$"}
+      }
+    },
+    "artifactRef": {
+      "type": "object", "additionalProperties": false, "required": ["run_id", "head_sha", "trust_id", "digest"],
+      "properties": {
+        "run_id": {"type": "integer", "minimum": 0},
+        "head_sha": {"type": "string", "pattern": "^([0-9a-f]{40}|local)$"},
+        "trust_id": {"type": "string", "minLength": 1},
+        "digest": {"$ref": "common.schema.json#/$defs/contentDigest"}
+      }
+    },
+    "sourceCursor": {
+      "type": "object", "additionalProperties": false,
+      "required": ["policy_id", "policy_version", "repository_id", "baseline_commit", "cursor_path_commit", "head_commit",
+                   "status", "deferred_historical_count"],
+      "properties": {
+        "policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+        "policy_version": {"type": "string", "minLength": 1},
+        "repository_id": {"type": "integer", "minimum": 1},
+        "baseline_commit": {"$ref": "#/$defs/sha40"},
+        "cursor_path_commit": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/sha40"}]},
+        "head_commit": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/sha40"}]},
+        "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+        "deferred_historical_count": {"type": "integer", "minimum": 0}
+      }
+    },
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["commit", "path_blob_sha", "license_blob_sha"],
+      "properties": {
+        "commit": {"$ref": "#/$defs/sha40"},
+        "path_blob_sha": {"$ref": "#/$defs/sha40"},
+        "path_content_sha256": {"$ref": "common.schema.json#/$defs/contentDigest"},
+        "license_blob_sha": {"$ref": "#/$defs/sha40"}
+      }
+    },
+    "clearedIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["identity_id", "source_id", "source_policy_id", "official_id", "vendor", "class", "binding",
+                   "identity_status", "status_reason", "model_key", "first_seen", "latest_seen", "listed_at_cursor"],
+      "properties": {
+        "identity_id": {"type": "string", "pattern": "^[a-z0-9-]+:[a-z0-9-]+:[a-z0-9][a-z0-9._-]{0,127}$"},
+        "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "source_policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+        "official_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]{0,127}$"},
+        "vendor": {"type": "string", "minLength": 1},
+        "class": {"type": "string", "enum": ["SEED_IDENTITY", "REVIEWED_CATCHUP_IDENTITY", "FUTURE_POST_BASELINE_IDENTITY"]},
+        "binding": {"type": "string", "enum": ["SEED_BOUND", "AUTO_CREATED", "EXCEPTION_BOUND"]},
+        "identity_status": {"type": "string", "enum": ["ACTIVE", "PENDING_IDENTITY", "REJECTED"]},
+        "status_reason": {"anyOf": [{"type": "null"}, {"type": "string", "enum": ["KEY_COLLISION", "AMBIGUOUS_SEED", "BURST_LIMIT", "EXCEPTION_REJECT", "CLASSIFICATION_MISMATCH"]}]},
+        "model_key": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/modelKey"}]},
+        "first_seen": {"$ref": "#/$defs/evidence"},
+        "latest_seen": {"$ref": "#/$defs/evidence"},
+        "listed_at_cursor": {"type": "boolean"}
+      }
+    },
+    "pendingDiscovery": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "source_policy_id", "opaque_identity_digest", "reason_code", "reason_detail", "evidence_digest"],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "source_policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+        "opaque_identity_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+        "reason_code": {"type": "string", "enum": ["PENDING_RIGHTS", "INVALID_IDENTIFIER"]},
+        "reason_detail": {"type": "string", "enum": ["LICENSE_UNAPPROVED", "LICENSE_MISSING", "ID_GRAMMAR"]},
+        "evidence_digest": {"$ref": "common.schema.json#/$defs/contentDigest"}
+      }
+    },
+    "suspendedIdentity": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "source_policy_id", "opaque_identity_digest", "reason_code"],
+      "properties": {
+        "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]*$"},
+        "source_policy_id": {"type": "string", "pattern": "^ami-source-policy-[a-z0-9-]+$"},
+        "opaque_identity_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+        "reason_code": {"type": "string", "enum": ["POLICY_REVOKED"]}
+      }
+    }
+  }
+}

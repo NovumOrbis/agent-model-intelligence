@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.1.0",
+  "model_key": "synthetic-labs/reasoner-1",
+  "display_name": "Synthetic Reasoner One",
+  "vendor": "Synthetic Labs",
+  "family": "reasoner",
+  "record_state": "DISCOVERED",
+  "aliases": [{"source": "synthetic-catalog", "id": "synthetic-labs/reasoner-1", "mapping_basis": "exact_id", "confidence": "HIGH"}],
+  "surfaces": [{"schema_version": "1.1.0", "surface_kind": "vendor_api", "surface": "api", "surface_id": "reasoner-1", "label": "Reasoner One API", "availability": "unknown", "serving_route": null, "pricing": null, "context_tokens": null, "lifecycle": [], "provenance_ref": "prov-synthetic-alpha", "note": "Synthetic Foundation fixture."}],
+  "open_weights": false,
+  "weight_view": null
+}

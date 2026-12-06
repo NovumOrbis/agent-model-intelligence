@@ -1,0 +1,207 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "common.schema.json",
+  "title": "Agent Model Intelligence V0 shared definitions",
+  "$defs": {
+    "schemaVersion": {
+      "type": "string",
+      "enum": ["1.1.0", "1.2.0"]
+    },
+    "modelKey": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9._-]*/[a-z0-9][a-z0-9._-]*$"
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tag", "basis"],
+      "properties": {
+        "tag": {"type": "string", "minLength": 1},
+        "basis": {"type": "string", "enum": ["vendor_disclosed", "first_seen"]}
+      }
+    },
+    "surfaceKind": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z][a-z0-9_]*$",
+      "x-v0-enum": [
+        "vendor_api",
+        "aggregator",
+        "first_party_product",
+        "coding_harness",
+        "cloud",
+        "local"
+      ],
+      "x-extensible-enum": true
+    },
+    "availability": {
+      "type": "string",
+      "enum": [
+        "verified_callable",
+        "claimed_available",
+        "claimed_deprecated",
+        "unavailable",
+        "unknown"
+      ]
+    },
+    "surfaceRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["surface_kind", "surface"],
+      "properties": {
+        "surface_kind": {"$ref": "common.schema.json#/$defs/surfaceKind"},
+        "surface": {"type": "string", "minLength": 1}
+      }
+    },
+    "servingRoute": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["provider", "route_id"],
+      "properties": {
+        "provider": {"type": "string", "minLength": 1},
+        "route_id": {"type": "string", "minLength": 1}
+      }
+    },
+    "date": {
+      "type": "string",
+      "format": "date"
+    },
+    "dateTime": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "provenanceRef": {
+      "type": "string",
+      "pattern": "^prov-[A-Za-z0-9._-]+$"
+    },
+    "invocationProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["reasoning_config", "harness", "harness_version"],
+      "properties": {
+        "reasoning_config": {"type": "string", "minLength": 1},
+        "harness": {"type": "string", "minLength": 1},
+        "harness_version": {"type": ["string", "null"], "minLength": 1},
+        "effort_label": {"type": ["string", "null"], "minLength": 1},
+        "provider_ref": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "harnessRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["harness_id", "harness_version", "source_label"],
+      "properties": {
+        "harness_id": {"type": ["string", "null"], "minLength": 1},
+        "harness_version": {"type": ["string", "null"], "minLength": 1},
+        "source_label": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "taskIdentityState": {
+      "type": "string",
+      "enum": ["canonical", "source_local", "unknown"]
+    },
+    "taskRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["task_id", "identity_state", "revision"],
+      "properties": {
+        "task_id": {"type": ["string", "null"], "minLength": 1},
+        "identity_state": {"$ref": "common.schema.json#/$defs/taskIdentityState"},
+        "revision": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "aggregationKind": {
+      "type": "string",
+      "enum": [
+        "single",
+        "rolling_count",
+        "rolling_time",
+        "cumulative",
+        "benchmark_aggregate",
+        "task_aggregate",
+        "source_defined"
+      ]
+    },
+    "windowUnit": {
+      "type": ["string", "null"],
+      "enum": ["task", "tasks", "run", "runs", "event", "events", "second", "seconds", "minute", "minutes", "hour", "hours", "day", "days", null]
+    },
+    "aggregation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "window_size", "window_unit", "population_n"],
+      "properties": {
+        "kind": {"$ref": "common.schema.json#/$defs/aggregationKind"},
+        "window_size": {"type": ["integer", "null"], "minimum": 1},
+        "window_unit": {"$ref": "common.schema.json#/$defs/windowUnit"},
+        "population_n": {"type": ["integer", "null"], "minimum": 1}
+      }
+    },
+    "temporal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["aggregate_as_of", "observed_at", "window_start", "window_end"],
+      "properties": {
+        "aggregate_as_of": {"type": ["string", "null"], "format": "date-time"},
+        "observed_at": {"type": ["string", "null"], "format": "date-time"},
+        "window_start": {"type": ["string", "null"], "format": "date-time"},
+        "window_end": {"type": ["string", "null"], "format": "date-time"}
+      }
+    },
+    "capability": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]*(\\.[a-z0-9_]+)+$"
+    },
+    "metricKind": {
+      "type": "string",
+      "enum": [
+        "pass_rate",
+        "exact_match",
+        "accuracy",
+        "f1",
+        "score",
+        "completion_rate",
+        "elo",
+        "index",
+        "cost_per_task",
+        "latency_s",
+        "throughput",
+        "source_defined"
+      ]
+    },
+    "ordinalTier": {
+      "type": "string",
+      "enum": ["VERY_STRONG", "STRONG", "MODERATE", "WEAK", "VERY_WEAK", "UNKNOWN"]
+    },
+    "confidence": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "NONE"]
+    },
+    "activation": {
+      "type": "string",
+      "enum": ["ROUTING_ACTIVE", "DEFINED", "UNKNOWN", "NOT_APPLICABLE"]
+    },
+    "identityConfidence": {
+      "type": "string",
+      "enum": ["HIGH", "MEDIUM", "LOW", "UNKNOWN"]
+    },
+    "acquisition": {
+      "type": "string",
+      "enum": ["INGESTED", "CURATED", "SESSION_VERIFIED"]
+    },
+    "snapshotRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["snapshot_id", "content_digest", "mapping_version"],
+      "properties": {
+        "snapshot_id": {"type": "string", "minLength": 1},
+        "content_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+        "mapping_version": {"type": "string", "minLength": 1}
+      }
+    },
+    "contentDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

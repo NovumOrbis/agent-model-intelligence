@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "CATCHUP",
+  "policy_id": "ami-catchup-v1",
+  "status": "FROZEN",
+  "decision": "HD_4=APPROVED_REVIEWED_CATCHUP_PLUS_FUTURE_AUTO",
+  "baselines": {
+    "openai-python-sdk": "43443d14c5ab8b9bc9d7aaf31263351f071afca2",
+    "anthropic-sdk-python": "4421d56a4dd23550c7097c9b7ab5668bd11e09c4"
+  },
+  "entries": [
+    {
+      "source_policy_id": "ami-source-policy-openai-python-sdk",
+      "official_id": "gpt-6-astra"
+    },
+    {
+      "source_policy_id": "ami-source-policy-openai-python-sdk",
+      "official_id": "gpt-6-sol"
+    },
+    {
+      "source_policy_id": "ami-source-policy-openai-python-sdk",
+      "official_id": "gpt-6-luna"
+    },
+    {
+      "source_policy_id": "ami-source-policy-anthropic-sdk-python",
+      "official_id": "claude-opus-5-5"
+    },
+    {
+      "source_policy_id": "ami-source-policy-anthropic-sdk-python",
+      "official_id": "claude-fable-5-1"
+    },
+    {
+      "source_policy_id": "ami-source-policy-anthropic-sdk-python",
+      "official_id": "claude-mythos-5-1"
+    }
+  ]
+}

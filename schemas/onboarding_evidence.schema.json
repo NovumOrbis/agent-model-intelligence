@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "onboarding_evidence.schema.json",
+  "title": "AUTO-ONBOARD-1 per-run onboarding evidence (rights-safe; recovery witness)",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "evidence_kind", "bootstrap_generation", "continuity", "continuity_reason", "producer",
+               "inputs", "sources", "identity_set_digest", "state_digest", "accounting", "rights", "aider", "public"],
+  "properties": {
+    "schema_version": {"type": "string", "const": "1.0.0"},
+    "evidence_kind": {"type": "string", "const": "ami-onboarding-evidence"},
+    "bootstrap_generation": {"type": "string", "pattern": "^ao1-gen-[0-9]+$"},
+    "continuity": {"type": "string", "enum": ["STATE_OK", "STATE_BOOTSTRAP", "STATE_RECOVERED"]},
+    "continuity_reason": {"type": "string", "minLength": 1},
+    "producer": {"$ref": "dynamic_state.schema.json#/$defs/producer"},
+    "inputs": {
+      "type": "object", "additionalProperties": false, "required": ["previous_state", "witness", "policy_digests"],
+      "properties": {
+        "previous_state": {"anyOf": [{"type": "null"}, {"$ref": "dynamic_state.schema.json#/$defs/artifactRef"}]},
+        "witness": {"anyOf": [{"type": "null"}, {"$ref": "dynamic_state.schema.json#/$defs/artifactRef"}]},
+        "policy_digests": {"type": "object", "additionalProperties": {"$ref": "common.schema.json#/$defs/contentDigest"}}
+      }
+    },
+    "sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["policy_id", "repository_id", "baseline_commit", "boundary_path_commit", "cursor_path_commit",
+                     "head_commit", "status", "status_code", "units", "deferred_historical_count"],
+        "properties": {
+          "policy_id": {"type": "string", "minLength": 1},
+          "repository_id": {"type": "integer", "minimum": 1},
+          "baseline_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "boundary_path_commit": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+          "cursor_path_commit": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+          "head_commit": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+          "status": {"type": "string", "enum": ["ok", "partial", "failed"]},
+          "status_code": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z0-9_]+$"}]},
+          "deferred_historical_count": {"type": "integer", "minimum": 0},
+          "units": {
+            "type": "array",
+            "items": {
+              "type": "object", "additionalProperties": false,
+              "required": ["commit", "role", "path_blob_sha", "license_blob_sha", "license_verdict", "drift_code", "rights_cleared", "id_count"],
+              "properties": {
+                "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+                "role": {"type": "string", "enum": ["BASELINE", "REOBSERVE", "NEW"]},
+                "path_blob_sha": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+                "license_blob_sha": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{40}$"}]},
+                "license_verdict": {"type": "string", "enum": ["EXACT", "EQUIVALENT", "UNAPPROVED", "MISSING"]},
+                "drift_code": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[A-Z0-9_]+$"}]},
+                "rights_cleared": {"type": "boolean"},
+                "id_count": {"type": "integer", "minimum": 0}
+              }
+            }
+          }
+        }
+      }
+    },
+    "identity_set_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+    "state_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+    "accounting": {"$ref": "dynamic_state.schema.json#/properties/accounting"},
+    "rights": {
+      "type": "object", "additionalProperties": false,
+      "required": ["eligible_identity_ids", "withheld_dynamic_identity_count", "reverified_commits"],
+      "properties": {
+        "eligible_identity_ids": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "withheld_dynamic_identity_count": {"type": "integer", "minimum": 0},
+        "reverified_commits": {
+          "type": "array",
+          "items": {
+            "type": "object", "additionalProperties": false, "required": ["source_id", "commit", "verdict"],
+            "properties": {
+              "source_id": {"type": "string", "minLength": 1},
+              "commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+              "verdict": {"type": "string", "pattern": "^[A-Z0-9_]+$"}
+            }
+          }
+        }
+      }
+    },
+    "aider": {
+      "type": "object", "additionalProperties": false,
+      "required": ["curated_attach_count", "exact_attach_count", "unresolved_label_count", "ambiguous_label_count",
+                   "alias_disagreement_count", "source_sha256"],
+      "properties": {
+        "curated_attach_count": {"type": "integer", "minimum": 0},
+        "exact_attach_count": {"type": "integer", "minimum": 0},
+        "unresolved_label_count": {"type": "integer", "minimum": 0},
+        "ambiguous_label_count": {"type": "integer", "minimum": 0},
+        "alias_disagreement_count": {"type": "integer", "minimum": 0},
+        "source_sha256": {"anyOf": [{"type": "null"}, {"$ref": "common.schema.json#/$defs/contentDigest"}]}
+      }
+    },
+    "public": {
+      "anyOf": [
+        {"type": "null"},
+        {
+          "type": "object", "additionalProperties": false,
+          "required": ["reference_version", "candidate_content_digest", "models_reference_sha256", "included_model_count",
+                       "dynamic_included_model_count", "observation_count"],
+          "properties": {
+            "reference_version": {"type": "string", "const": "3.0.0"},
+            "candidate_content_digest": {"$ref": "common.schema.json#/$defs/contentDigest"},
+            "models_reference_sha256": {"$ref": "common.schema.json#/$defs/contentDigest"},
+            "included_model_count": {"type": "integer", "minimum": 0},
+            "dynamic_included_model_count": {"type": "integer", "minimum": 0},
+            "observation_count": {"type": "integer", "minimum": 0}
+          }
+        }
+      ]
+    }
+  }
+}

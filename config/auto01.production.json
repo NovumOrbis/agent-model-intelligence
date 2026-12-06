@@ -1,0 +1,23 @@
+{
+  "config_version": "auto-01-v1",
+  "schema_version": "1.2.0",
+  "source_id": "codex-radar",
+  "fixture": {
+    "catalog_path": "fixtures/codex_radar/benchmarks.json",
+    "table_path": "fixtures/codex_radar/table_deepswe.json",
+    "benchmark_id": "deepswe",
+    "fetched_at": "2026-08-12T01:00:00Z"
+  },
+  "replay": {
+    "benchmark_id": "deepswe",
+    "timeout_seconds": 15.0,
+    "max_retries": 2,
+    "max_retry_delay_seconds": 2.0
+  },
+  "live": {
+    "enabled": false,
+    "status": "ENVIRONMENT_BLOCKED",
+    "required_status": "PASS",
+    "rights_gate": "DISABLED"
+  }
+}

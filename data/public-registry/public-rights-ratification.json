@@ -1,0 +1,231 @@
+{
+  "schema_version": "1.0.0",
+  "ratification_id": "ami-public-rights-ratification-v1",
+  "reviewed_at": "2026-09-08",
+  "state": "FULL_RATIFICATION_COMPLETE",
+  "scope": "12 canonical provenance records of the published 12-model registry: the subset, covering these records, of the development repository's 29-record ratification, with the entries unchanged",
+  "policy": {
+    "publication_profile": "PUBLIC_PERMISSIVE",
+    "coverage_policy": "REQUIRE_FULL_CANONICAL_CLOSURE",
+    "omission_policy": "FORBID",
+    "canonical_provenance_relabeling": false,
+    "unknown_or_unverified_rights": "BLOCK"
+  },
+  "counts": {
+    "RATIFIED_AS_IS": 2,
+    "RATIFIED_AFTER_SOURCE_SUBSTITUTION": 10,
+    "BLOCKED": 0,
+    "total": 12,
+    "production_grants": 12
+  },
+  "blocked_provenance_refs": [],
+  "canonical_provenance_mutated": false,
+  "rights_preflight_network_ready": true,
+  "rights_preflight_artifact_ready": true,
+  "entries": [
+    {
+      "provenance_ref": "prov-c1-first-tranche-gemini-exp-1206-surface",
+      "current_source_id": "google-gemini-model-catalog",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "google-gemini-cookbook",
+      "public_rights_ref": "google-gemini-cookbook-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/google-gemini/cookbook/blob/7dfae6b39b2d631faa23138dcf833fea3551692b/examples/Gemini_MultimodalBot_Text_Image_Tutorial.ipynb",
+      "license_url": "https://github.com/google-gemini/cookbook/blob/7dfae6b39b2d631faa23138dcf833fea3551692b/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4-1-mini-surface",
+      "current_source_id": "openai-model-catalog",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4-1-nano-surface",
+      "current_source_id": "openai-model-catalog",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4-1-surface",
+      "current_source_id": "openai-model-catalog",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4-5-preview-surface",
+      "current_source_id": "openai-model-catalog",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/beta/assistant_update_params.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4o-2024-08-06-surface",
+      "current_source_id": "openai-api-reference",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4o-2024-11-20-surface",
+      "current_source_id": "openai-api-reference",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-gpt-4o-mini-2024-07-18-surface",
+      "current_source_id": "openai-api-reference",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "openai-python-sdk",
+      "public_rights_ref": "openai-python-sdk-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/src/openai/types/shared/chat_model.py",
+      "license_url": "https://github.com/openai/openai-python/blob/be928151372e4b62adb4a1571cda52ad759b38be/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-openhands-lm-32b-v0-1-surface",
+      "current_source_id": "openhands-model-card",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AS_IS",
+      "public_source_id": "openhands-model-card",
+      "public_rights_ref": "openhands-model-card-mit-reviewed-2026-09-08",
+      "license_id": "MIT",
+      "fact_url": "https://huggingface.co/OpenHands/openhands-lm-32b-v0.1",
+      "license_url": "https://huggingface.co/OpenHands/openhands-lm-32b-v0.1",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-qwen2-5-coder-32b-instruct-surface",
+      "current_source_id": "qwen-official-repositories",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "qwen-huggingface-model-repo",
+      "public_rights_ref": "qwen-huggingface-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+      "license_url": "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-qwen3-32b-surface",
+      "current_source_id": "qwen-official-repositories",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AFTER_SOURCE_SUBSTITUTION",
+      "public_source_id": "qwen-huggingface-model-repo",
+      "public_rights_ref": "qwen-huggingface-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://huggingface.co/Qwen/Qwen3-32B",
+      "license_url": "https://huggingface.co/Qwen/Qwen3-32B",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    },
+    {
+      "provenance_ref": "prov-c1-first-tranche-qwq-32b-surface",
+      "current_source_id": "qwen-official-repositories",
+      "current_rights_ref": "L0",
+      "surface_classes": [
+        "model-metadata",
+        "model-surface-metadata"
+      ],
+      "decision": "RATIFIED_AS_IS",
+      "public_source_id": "qwen-official-repositories",
+      "public_rights_ref": "qwen-qwq-apache-2.0-reviewed-2026-09-08",
+      "license_id": "Apache-2.0",
+      "fact_url": "https://github.com/QwenLM/QwQ/blob/620a5eadc89ff464d339367dd9c9973a93215c81/README.md",
+      "license_url": "https://github.com/QwenLM/QwQ/blob/620a5eadc89ff464d339367dd9c9973a93215c81/LICENSE",
+      "reviewed_at": "2026-09-08",
+      "blocking_reason": null
+    }
+  ]
+}

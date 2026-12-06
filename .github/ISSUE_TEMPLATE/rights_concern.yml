@@ -1,0 +1,38 @@
+name: Rights concern
+description: Raise a rights or provenance concern for maintainer review
+title: "[Rights concern]: "
+labels:
+  - rights-review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Do not paste third-party source data, benchmark results, vendor-document excerpts, or private evidence. Provide links and a concise description instead.
+  - type: input
+    id: affected_surface
+    attributes:
+      label: Affected AMI surface
+      description: Identify the public artifact, source identifier, model identifier, or documentation path involved.
+    validations:
+      required: true
+  - type: input
+    id: upstream_terms
+    attributes:
+      label: Upstream terms URL
+      description: Link to the relevant upstream license, terms, or rights notice.
+    validations:
+      required: true
+  - type: textarea
+    id: concern
+    attributes:
+      label: Concern
+      description: Explain the suspected rights or provenance issue without including the underlying payload.
+    validations:
+      required: true
+  - type: textarea
+    id: requested_action
+    attributes:
+      label: Requested maintainer action
+      description: State what should be reviewed, excluded, corrected, or kept private.
+    validations:
+      required: true

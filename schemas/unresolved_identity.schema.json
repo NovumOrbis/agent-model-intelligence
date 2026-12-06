@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "unresolved_identity.schema.json",
+  "title": "UnresolvedIdentity",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "seen_as", "surface", "appeared_in", "note"],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "seen_as": {"type": "string", "minLength": 1},
+    "surface": {"type": "string", "minLength": 1},
+    "appeared_in": {"type": "string", "minLength": 1},
+    "note": {"type": "string", "minLength": 1, "maxLength": 4000}
+  }
+}

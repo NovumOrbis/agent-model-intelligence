@@ -1,0 +1,38 @@
+name: Source proposal (historical — development paused)
+description: Historical template; AMI is paused and is not actively onboarding new sources
+title: "[Source proposal]: "
+labels:
+  - source-review
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Note:** AMI development paused on 31 October 2026; this repository is a research archive and is not actively onboarding sources or producing live snapshots (`CONTRIBUTING.md`). If opening a note for archival reference, provide links to upstream terms only — never paste third-party source data, benchmark results, vendor-document excerpts, or scraped content.
+  - type: input
+    id: source_name
+    attributes:
+      label: Source name
+      description: Give the upstream source a short descriptive name.
+    validations:
+      required: true
+  - type: input
+    id: upstream_terms
+    attributes:
+      label: Upstream terms URL
+      description: Link to the upstream license, terms of use, or redistribution terms.
+    validations:
+      required: true
+  - type: textarea
+    id: source_scope
+    attributes:
+      label: Proposed scope
+      description: Describe the factual fields and provenance scope without copying source content.
+    validations:
+      required: true
+  - type: textarea
+    id: rights_notes
+    attributes:
+      label: Rights notes
+      description: Summarize the rights question and link to any additional upstream terms. Do not paste the terms or payload.
+    validations:
+      required: true

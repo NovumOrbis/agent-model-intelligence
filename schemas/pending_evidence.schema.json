@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "pending_evidence.schema.json",
+  "title": "PendingEvidence",
+  "description": "Source execution evidence retained without a canonical model identity.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "pending_id",
+    "source_identity_label",
+    "source_id",
+    "task_ref",
+    "harness_ref",
+    "invocation_profile",
+    "benchmark",
+    "metric",
+    "aggregation",
+    "temporal",
+    "as_of",
+    "fetched_at",
+    "attribution",
+    "provenance_ref"
+  ],
+  "properties": {
+    "schema_version": {"const": "1.2.0"},
+    "pending_id": {"type": "string", "pattern": "^pending-[A-Za-z0-9._-]+$"},
+    "source_identity_label": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "task_ref": {
+      "anyOf": [
+        {"$ref": "common.schema.json#/$defs/taskRef"},
+        {"type": "null"}
+      ]
+    },
+    "harness_ref": {"$ref": "common.schema.json#/$defs/harnessRef"},
+    "invocation_profile": {"$ref": "common.schema.json#/$defs/invocationProfile"},
+    "benchmark": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "version", "policy_version", "source_label"],
+      "properties": {
+        "id": {"type": "string", "minLength": 1},
+        "version": {"type": "string", "minLength": 1},
+        "policy_version": {"type": ["string", "null"], "minLength": 1},
+        "source_label": {"type": ["string", "null"], "minLength": 1},
+        "harness": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "metric": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value", "unit", "n", "stddev", "source_label"],
+      "properties": {
+        "kind": {"$ref": "common.schema.json#/$defs/metricKind"},
+        "value": {"type": "number"},
+        "unit": {"type": "string", "minLength": 1},
+        "n": {"type": ["integer", "null"], "minimum": 1},
+        "stddev": {"type": ["number", "null"], "minimum": 0},
+        "source_label": {"type": ["string", "null"], "minLength": 1}
+      }
+    },
+    "aggregation": {"$ref": "common.schema.json#/$defs/aggregation"},
+    "temporal": {"$ref": "common.schema.json#/$defs/temporal"},
+    "as_of": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "Legacy compatibility field; temporal is canonical for 1.2.0."
+    },
+    "fetched_at": {"$ref": "common.schema.json#/$defs/dateTime"},
+    "attribution": {"type": "string", "minLength": 1},
+    "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+  }
+}

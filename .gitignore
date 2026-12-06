@@ -1,0 +1,29 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+
+# Local/runtime state
+var/p2/
+var/foundation/
+daily-source-refresh-output/
+
+# Local secrets and environment files
+.env
+.env.*
+!.env.example
+
+# Test / coverage / log output
+.coverage
+coverage.xml
+htmlcov/
+*.log
+
+# Editor / OS metadata
+.DS_Store
+.idea/
+.vscode/

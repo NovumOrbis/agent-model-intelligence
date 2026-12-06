@@ -1,0 +1,7 @@
+{
+  "schema_version": "1.0.0",
+  "policy_kind": "STATE_PREDECESSORS",
+  "policy_id": "ami-state-predecessors-v1",
+  "purpose": "STATE_MIGRATION_ONLY",
+  "predecessors": []
+}

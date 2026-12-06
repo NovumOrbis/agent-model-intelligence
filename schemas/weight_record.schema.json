@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "weight_record.schema.json",
+  "title": "WeightRecord",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "model_key",
+    "license",
+    "weights_available",
+    "repo",
+    "params",
+    "provenance_ref"
+  ],
+  "properties": {
+    "schema_version": {"$ref": "common.schema.json#/$defs/schemaVersion"},
+    "model_key": {"$ref": "common.schema.json#/$defs/modelKey"},
+    "license": {"type": "string", "minLength": 1},
+    "weights_available": {"type": "boolean"},
+    "repo": {"type": ["string", "null"], "minLength": 1},
+    "params": {"type": ["string", "null"], "minLength": 1},
+    "provenance_ref": {"$ref": "common.schema.json#/$defs/provenanceRef"}
+  }
+}

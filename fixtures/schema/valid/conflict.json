@@ -1,0 +1,14 @@
+{
+  "schema_version": "1.1.0",
+  "id": "C-synthetic-001",
+  "claim_type": "context_window",
+  "model_key": "synthetic-labs/reasoner-1",
+  "surface": "api",
+  "positions": [
+    {"source": "synthetic-vendor-docs", "says": "128k input", "as_of": "2026-08-10T00:00:00Z"},
+    {"source": "synthetic-catalog", "says": "64k input", "as_of": "2026-08-10T00:00:00Z"}
+  ],
+  "resolution": "unresolved",
+  "authoritative_source": "synthetic-vendor-docs",
+  "note": "Synthetic conflict fixture; differing benchmark rankings are not represented as conflicts."
+}
